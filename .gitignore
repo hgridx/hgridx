@@ -1,0 +1,11 @@
+node_modules/
+dist/
+dist-site/
+coverage/
+playwright-report/
+test-results/
+
+.vscode/
+.idea/
+.DS_Store
+*.log

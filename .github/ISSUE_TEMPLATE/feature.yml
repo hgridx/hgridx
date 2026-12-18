@@ -1,0 +1,15 @@
+name: Feature request
+description: Suggest a feature for HGridX.
+body:
+  - type: textarea
+    id: scenario
+    attributes:
+      label: What are you trying to do?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior and examples
+    validations:
+      required: true
