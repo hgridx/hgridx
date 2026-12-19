@@ -146,8 +146,9 @@ export function mountOrders(host, orders) {
     { bind: "price", text: "Unit price", width: 115, ...numberColumn }
   ];
 
-  // Omits language switching and restoring the view after a remount.
+  // Omits restoring the view after a remount.
   const widget = new HGridXWidget(columns, orderStore, {
+    gridOptions: { language: "$gridLanguage" },
     csvFilename: "${csvFilenames.basic}"
   });
   widget.mount(host);
@@ -269,6 +270,7 @@ const host = document.createElement("div");
 host.style.height = "320px";
 document.body.append(host);
 const widget = new HGridXWidget(columns, orderStore, {
+  gridOptions: { language: "$gridLanguage" },
   slots: { topLeft: addOrder },
   csvFilename: "${csvFilenames.editing}"
 });
@@ -304,7 +306,7 @@ let widget;
 function mountGrid() {
   widget?.destroy();
   widget = new HGridXWidget(columns, orderStore, {
-    gridOptions: { columnVirtualScroll: toggle.checked },
+    gridOptions: { language: "$gridLanguage", columnVirtualScroll: toggle.checked },
     csvFilename: "${csvFilenames.large}"
   });
   widget.mount(host);

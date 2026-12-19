@@ -99,7 +99,7 @@ try {
   await page.locator('.hgx__filter-search').fill('N500');
   await page.locator('.hgx__filter-search').press('Control+a');
   assert.deepEqual((await state()).selected, [[500, 2]], 'popup input does not run Grid select-all');
-  await page.getByRole('button', {name: '필터 값 팝업 닫기', exact: true}).click();
+  await page.getByRole('button', {name: 'Close filter values popup', exact: true}).click();
   assert.equal(await headerEvents(), headersBefore, 'option controls do not emit Header cell callbacks');
   await option.click();
   await page.locator('[data-action="sort-desc"]').click();

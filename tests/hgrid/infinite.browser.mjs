@@ -187,7 +187,7 @@ try {
     assert.equal(await page.evaluate(() => calls), 2); assert.equal(await page.evaluate(() => f.widget.getState().paused), true);
     await page.evaluate(() => f.widget.loadMore()); await settle(); await settle();
     assert.equal(await page.evaluate(() => calls), 4);
-    assert.match(await page.locator('.hgx-widget__summary').textContent(), /^전체 행 —(?: |$)/);
+    assert.match(await page.locator('.hgx-widget__summary').textContent(), /^Total rows —(?: |$)/);
     assert.equal(await page.evaluate(() => f.widget.getState().loaded), 4);
   });
 
@@ -202,7 +202,7 @@ try {
     await page.evaluate(() => requests[0].resolve({rows: [{n: 10}], done: true, total: 100})); await settle();
     assert.deepEqual(await page.evaluate(() => [f.widget.getState().loaded, f.widget.getState().total, f.widget.getState().done]), [1, 1, true]);
     assert.deepEqual(await page.locator('.hgx__cell').allTextContents(), ['20']);
-    assert.match(await page.locator('.hgx-widget__summary').textContent(), /^전체 행 1(?: |$)/);
+    assert.match(await page.locator('.hgx-widget__summary').textContent(), /^Total rows 1(?: |$)/);
   });
 
   await run('error/manual retry preserves cursor; empty nonterminal response pauses, terminal empty stops', async () => {
@@ -291,7 +291,7 @@ try {
     const count = await page.evaluate(() => calls); assert.ok(count <= 4);
     await settle(); assert.equal(await page.evaluate(() => calls), count);
     assert.equal(await page.locator('.hgx__data-row').count(), 0);
-    assert.match(await page.locator('.hgx-widget__summary').textContent(), /^전체 행 100(?: |$)/);
+    assert.match(await page.locator('.hgx-widget__summary').textContent(), /^Total rows 100(?: |$)/);
     assert.equal(await page.evaluate(() => f.widget.getState().loaded), count);
   });
 

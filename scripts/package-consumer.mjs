@@ -365,7 +365,7 @@ try {
   assert.equal(await page.locator('#widget .hgx-widget').evaluate(node => getComputedStyle(node).display), 'flex');
   await page.evaluate(() => window.consumer.widget.grid.selectCell(0, 1));
   await page.waitForFunction(() => document.querySelector('#widget .hgx-widget__summary')?.textContent.includes('SUM 19'));
-  const filter = page.getByRole('button', {name: '필터 열기', exact: true}).and(page.locator('#widget button'));
+  const filter = page.getByRole('button', {name: 'Open filters', exact: true}).and(page.locator('#widget button'));
   assert.deepEqual(await filter.evaluate(button => {
     const style = getComputedStyle(button);
     const widget = button.closest('.hgx-widget');
@@ -381,7 +381,7 @@ try {
   assert.equal(await filter.evaluate(button => getComputedStyle(button).color), 'rgb(80, 54, 135)');
   assert.equal(await page.locator('#widget .hgx-widget__summary-label').first().evaluate(node => getComputedStyle(node).color), 'rgb(65, 80, 94)');
   await filter.click();
-  assert.equal(await page.getByRole('button', {name: '필터 닫기', exact: true}).getAttribute('aria-expanded'), 'true');
+  assert.equal(await page.getByRole('button', {name: 'Close filters', exact: true}).getAttribute('aria-expanded'), 'true');
   await page.locator('#paging').getByRole('button', {name: 'page two'}).click();
   assert.equal(await page.locator('#paging [data-page-status]').textContent(), '2 / 2');
   assert.equal(await page.locator('#paging .hgx__cell').first().textContent(), 'Grace');
@@ -400,7 +400,7 @@ try {
   const firstColumn = page.locator('.hgx__cell[data-column-index="0"]');
   for (const [example, names] of [
     ['quick-start', ['Ada', 'Grace']],
-    ['quick-start-ko', ['Ada']],
+    ['quick-start-ko', ['Ada', 'Grace']],
     ['sort-filter', ['Grace', 'Ada']],
     ['paging-example', ['Grace']],
   ]) {

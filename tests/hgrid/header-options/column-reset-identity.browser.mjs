@@ -121,7 +121,7 @@ try {
         for (const batch of [false, true]) {
             await mount('sort');
             await action('sort-desc');
-            assert.equal(await option().getAttribute('title'), '내림차순 정렬됨');
+            assert.equal(await option().getAttribute('title'), 'Sorted DESC');
             await page.evaluate(async (batch) => {
                 const { store } = window.displayState;
                 if (batch)
@@ -132,7 +132,7 @@ try {
                     store.resumeEvents();
             }, batch);
             await page.evaluate(() => new Promise(resolve => requestAnimationFrame(resolve)));
-            assert.equal(await option().getAttribute('title'), '열 옵션');
+            assert.equal(await option().getAttribute('title'), 'Column options');
             assert.equal(await option().textContent(), '⋮');
             assert.deepEqual(await page.evaluate(async () => [...window.displayState.store].map(row => row.a)), [1, 2]);
         }
@@ -141,7 +141,7 @@ try {
             await page.evaluate(async () => window.displayState.grid.updateColumnDefinition(0, { bind: 'b' }));
             await page.evaluate(() => new Promise(resolve => requestAnimationFrame(resolve)));
             await action('sort-asc');
-            assert.equal(await option().getAttribute('title'), '오름차순 정렬됨');
+            assert.equal(await option().getAttribute('title'), 'Sorted ASC');
             if (mode === 'api') {
                 await page.evaluate(async () => window.displayState.grid.resetColumnDefinitions());
                 await page.evaluate(() => new Promise(resolve => requestAnimationFrame(resolve)));
@@ -151,7 +151,7 @@ try {
                     await action('column-fix');
                 await action(mode);
             }
-            assert.equal(await option().getAttribute('title'), '열 옵션');
+            assert.equal(await option().getAttribute('title'), 'Column options');
             assert.equal(await option().textContent(), '⋮');
             assert.equal(await cell(0, 0).textContent(), mode === 'column-default-all' ? '1' : '2');
             assert.deepEqual(await page.evaluate(async () => [...window.displayState.store].map(row => row.b)), mode === 'column-default-all' ? [2, 1] : [1, 2]);
@@ -249,16 +249,16 @@ try {
             const option = () => page.locator('#column-state .hgx__header-option').first();
             await option().click();
             await page.locator('#column-state [data-action="sort-asc"]').click();
-            assert.equal(await option().getAttribute('title'), '오름차순 정렬됨');
+            assert.equal(await option().getAttribute('title'), 'Sorted ASC');
             await page.evaluate(async () => window.columnState.grid.updateColumnDefinition(0, { bind: 'a', width: 140 }));
             await page.evaluate(() => new Promise(resolve => requestAnimationFrame(resolve)));
-            assert.equal(await option().getAttribute('title'), '오름차순 정렬됨');
+            assert.equal(await option().getAttribute('title'), 'Sorted ASC');
             await page.evaluate(async () => window.columnState.grid.updateColumnDefinition(1, { text: 'Updated' }));
             await page.evaluate(() => new Promise(resolve => requestAnimationFrame(resolve)));
-            assert.equal(await option().getAttribute('title'), '오름차순 정렬됨');
+            assert.equal(await option().getAttribute('title'), 'Sorted ASC');
             await page.evaluate(async () => window.columnState.grid.updateColumnDefinition(0, { bind: 'b' }));
             await page.evaluate(() => new Promise(resolve => requestAnimationFrame(resolve)));
-            assert.equal(await option().getAttribute('title'), '열 옵션');
+            assert.equal(await option().getAttribute('title'), 'Column options');
             assert.equal(await option().textContent(), '⋮');
             assert.deepEqual(await page.evaluate(async () => [...window.columnState.store].map(row => row.a)), [1, 2]);
             assert.equal(await page.evaluate(async () => window.columnState.store.isSorted()), true);
@@ -358,7 +358,7 @@ try {
         const root = page.locator('#sort-sync');
         const options = () => root.locator('.hgx__header-option');
         const indicators = () => options().evaluateAll(async (elements) => elements.map(e => ({ title: e.title, text: e.textContent })));
-        const expected = directions => directions.map(direction => ({ title: direction ? direction === 'ASC' ? '오름차순 정렬됨' : '내림차순 정렬됨' : '열 옵션', text: direction === 'ASC' ? '↑⋮' : direction === 'DESC' ? '↓⋮' : '⋮' }));
+        const expected = directions => directions.map(direction => ({ title: direction ? direction === 'ASC' ? 'Sorted ASC' : 'Sorted DESC' : 'Column options', text: direction === 'ASC' ? '↑⋮' : direction === 'DESC' ? '↓⋮' : '⋮' }));
         const check = async (directions) => assert.deepEqual(await indicators(), expected(directions));
         const ids = () => page.evaluate(async () => [...window.sortSync.store].map(row => row.id));
         const command = async (col, action) => { await options().nth(col).click(); await root.locator(`[data-action="${action}"]`).click(); };

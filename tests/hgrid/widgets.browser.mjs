@@ -413,18 +413,18 @@ try {
     }), true);
     assert.deepEqual(await page.evaluate(() => [Math.round(f.host.querySelector('.hgx-widget').getBoundingClientRect().height),
       getComputedStyle(f.host.querySelector('.hgx__viewport')).getPropertyValue('overscroll-behavior')]), [360, containmentSupported ? 'contain' : '']);
-    const closed = page.getByRole('button', {name: '필터 열기', exact: true});
+    const closed = page.getByRole('button', {name: 'Open filters', exact: true});
     assert.equal(await closed.locator('.hgx-widget__filter-arrow').evaluate(node => getComputedStyle(node).translate), '0px 2px');
     await page.keyboard.press('Tab');
-    assert.equal(await page.getByRole('button', {name: 'CSV 생성'}).evaluate(node => document.activeElement === node), true);
+    assert.equal(await page.getByRole('button', {name: 'Export CSV'}).evaluate(node => document.activeElement === node), true);
     await page.keyboard.press('Tab');
     assert.deepEqual(await closed.evaluate(node => {
       const style = getComputedStyle(node);
       return [document.activeElement === node, style.outlineWidth, style.outlineOffset];
     }), [true, '2px', '2px']);
     await closed.press('Enter');
-    assert.equal(await page.locator('.hgx__toast:visible').textContent(), '필터를 열었습니다.');
-    const opened = page.getByRole('button', {name: '필터 닫기', exact: true});
+    assert.equal(await page.locator('.hgx__toast:visible').textContent(), 'Filters opened.');
+    const opened = page.getByRole('button', {name: 'Close filters', exact: true});
     assert.equal(await opened.getAttribute('aria-expanded'), 'true');
     assert.deepEqual(await opened.locator('.hgx-widget__filter-arrow').evaluate(node => {
       const style = getComputedStyle(node);
@@ -432,7 +432,7 @@ try {
     }), ['0px -2px', 'matrix(-1, 0, 0, -1, 0, 0)']);
     assert.equal(await page.locator('.hgx__filter-input').count(), 2);
     await opened.press('Space');
-    assert.equal(await page.locator('.hgx__toast:visible').textContent(), '필터를 닫았습니다.');
+    assert.equal(await page.locator('.hgx__toast:visible').textContent(), 'Filters closed.');
     assert.equal(await closed.getAttribute('aria-expanded'), 'false');
     assert.equal(await page.locator('.hgx__filter-input').count(), 0);
     await page.evaluate(() => {const mount = host(); const store = new api.HGridXStore([{a: 1}]); const grid = new api.HGridX([{bind: 'a'}], store); owned.push(grid); grid.mount(mount); window.direct = mount;});
@@ -504,7 +504,7 @@ try {
 
   await run('CSV button downloads the current Grid data and shares the filter toolbar', async () => {
     await page.evaluate(() => make());
-    const csv = page.getByRole('button', {name: 'CSV 생성'});
+    const csv = page.getByRole('button', {name: 'Export CSV'});
     const [sameTop, sameHeight, height, gap, csvDecoration, filterDecoration] = await csv.evaluate(button => {
       const filterButton = button.parentElement.querySelector('.hgx-widget__filter');
       const filter = filterButton.getBoundingClientRect();
@@ -519,8 +519,8 @@ try {
     const popup = page.locator('.hgx-widget__csv-confirm');
     const confirm = popup.locator('.hgx-widget__csv-download');
     await csv.click();
-    assert.equal(await popup.getByRole('button', {name: '취소', exact: true}).count(), 1);
-    assert.equal(await confirm.textContent(), '확인');
+    assert.equal(await popup.getByRole('button', {name: 'Cancel', exact: true}).count(), 1);
+    assert.equal(await confirm.textContent(), 'OK');
     const anchor = await csv.boundingBox();
     assert.ok((await popup.boundingBox()).y >= anchor.y + anchor.height);
     await page.keyboard.press('Escape');
@@ -591,7 +591,7 @@ try {
     const transparent = 'rgba(0, 0, 0, 0)';
     assert.deepEqual(await readStyles(), {csv: transparent, filter: transparent, bottom: teal.summaryBackground, topGap: 2, bottomGap: 0, bottomBorder: '0px',
       dividerWidth: '0px', selectionBackgroundColor: null});
-    assert.equal(await summary(), '전체 행 3');
+    assert.equal(await summary(), 'Total rows 3');
     const heights = () => page.evaluate(() => ['body', 'bottom', 'summary-total'].map(suffix => {
       const {top, height} = f.host.querySelector('.hgx-widget__' + suffix).getBoundingClientRect();
       return [top, height];
@@ -635,10 +635,10 @@ try {
 
   await run('pointer, keyboard, API selection, edit and column changes update logical summaries', async () => {
     await page.evaluate(() => make()); await settle();
-    assert.equal(await summary(), '전체 행 3');
+    assert.equal(await summary(), 'Total rows 3');
     await page.locator('.hgx__data-row[data-row-index="0"] .hgx__cell[data-column-index="0"]').click();
     await page.keyboard.press('Shift+ArrowDown'); await settle();
-    assert.equal(await summary(), '전체 행 3 선택 셀 2 SUM 3 AVG 1.5');
+    assert.equal(await summary(), 'Total rows 3 Selected 2 SUM 3 AVG 1.5');
     for (const [language, expected] of [
       ['zh', '总行数 3 已选单元格 2 SUM 3 AVG 1.5'],
       ['ja', '総行数 3 選択セル 2 SUM 3 AVG 1.5'],
@@ -649,20 +649,20 @@ try {
       await settle();
       assert.equal(await summary(), expected, language);
     }
-    await page.evaluate(() => f.widget.grid.selectRange(0, 2, 0, 1)); await settle();
-    assert.equal(await summary(), '전체 행 3 선택 셀 6 SUM 6 AVG 2');
+    await page.evaluate(() => {f.widget.grid.setLanguage(); f.widget.grid.selectRange(0, 2, 0, 1);}); await settle();
+    assert.equal(await summary(), 'Total rows 3 Selected 6 SUM 6 AVG 2');
     await page.evaluate(() => f.store.setValue(0, 'a', 11)); await settle();
-    assert.equal(await summary(), '전체 행 3 선택 셀 6 SUM 16 AVG 5.33');
+    assert.equal(await summary(), 'Total rows 3 Selected 6 SUM 16 AVG 5.33');
     await page.evaluate(() => f.widget.grid.startEdit(0, 0));
     await page.locator('.hgx__editor input').fill('5'); await page.locator('.hgx__editor input').press('Enter');
     await page.evaluate(() => f.widget.grid.selectCell(0, 0)); await settle();
-    assert.equal(await summary(), '전체 행 3 선택 셀 1 SUM 5 AVG 5');
+    assert.equal(await summary(), 'Total rows 3 Selected 1 SUM 5 AVG 5');
     await page.evaluate(() => f.widget.grid.updateColumnDefinition(0, {bind: 'b'})); await settle();
-    assert.equal(await summary(), '전체 행 3 선택 셀 1 SUM — AVG —');
+    assert.equal(await summary(), 'Total rows 3 Selected 1 SUM — AVG —');
     await page.evaluate(() => {f.store.filterData(row => row.a > 2); f.store.setSort([{bind: 'a', direction: 'desc'}]);}); await settle();
-    assert.match(await summary(), /^전체 행 2(?: 선택 셀|$)/);
+    assert.match(await summary(), /^Total rows 2(?: Selected|$)/);
     await page.evaluate(() => {f.store.loadData([{a: 9, b: 'z'}]);}); await settle();
-    assert.equal(await summary(), '전체 행 1');
+    assert.equal(await summary(), 'Total rows 1');
   });
 
   await run('slots preserve user state and events through destroy and reuse', async () => {
@@ -732,7 +732,7 @@ try {
       const text = b.querySelector('.hgx-widget__summary').textContent; const subscribed = active;
       store.resumeEvents(); second.destroy(); store.addRow();
       return [queries, text, subscribed, active, store.getRowCount()];
-    }), [0, '전체 행 2', 2, 0, 3]);
+    }), [0, 'Total rows 2', 2, 0, 3]);
     await page.evaluate(() => {make(); f.queries = 0; const read = f.widget.grid.getSelectedCells.bind(f.widget.grid); f.widget.grid.getSelectedCells = () => {f.queries++; return read();};}); await settle();
     await page.evaluate(() => {f.queries = 0; for (let i = 0; i < 30; i++) f.store.setValue(0, 'a', i + 2);}); await settle();
     assert.equal(await page.evaluate(() => f.queries), 1);
@@ -775,7 +775,7 @@ try {
         f.widget.grid.getSelectedCells = () => {const start = performance.now(), cells = read(); f.readCosts.push(performance.now() - start); return cells;};
       }, virtual); await settle();
       await page.evaluate(() => {f.readCosts.length = 0; f.heapBefore = performance.memory?.usedJSHeapSize ?? null; f.start = performance.now(); f.widget.grid.selectRange(0, 9999, 0, 9);}); await settle();
-      assert.equal(await summary(), '전체 행 10,000 선택 셀 100,000 SUM 550,000 AVG 5.5');
+      assert.equal(await summary(), 'Total rows 10,000 Selected 100,000 SUM 550,000 AVG 5.5');
       costs.push(await page.evaluate(virtual => ({virtual, cells: 100000, durationMs: performance.now() - f.start,
         selectionMaterializationsMs: f.readCosts, heapBefore: f.heapBefore, heapAfter: performance.memory?.usedJSHeapSize ?? null,
         renderedCells: f.host.querySelectorAll('.hgx__cell').length}), virtual));
@@ -833,7 +833,7 @@ try {
       owned.push(widget); widget.mount(mount); window.p = {widget, host: mount, rows};
     }); await settle();
     assert.equal(await page.locator('[data-page-status]').textContent(), '1 / 3');
-    assert.match(await summary(), /^전체 행 5(?: |$)/);
+    assert.match(await summary(), /^Total rows 5(?: |$)/);
     await page.getByRole('button', {name: '페이지 버튼'}).click();
     assert.equal(await page.locator('[data-page-status]').textContent(), '2 / 3');
     await page.locator('[data-page-action="next"]').click(); assert.equal(await page.locator('[data-page-status]').textContent(), '3 / 3');
@@ -850,7 +850,7 @@ try {
     await page.locator('.hgx__header-option').first().click(); await page.locator('[data-action="sort-desc"]').click();
     await page.locator('.hgx__filter-input').first().fill('missing'); await page.locator('.hgx__filter-input').first().press('Enter'); await settle();
     assert.equal(await page.locator('.hgx__data-row').count(), 0);
-    assert.equal(await page.locator('[data-page-status]').textContent(), '1 / 3'); assert.match(await summary(), /^전체 행 5(?: |$)/);
+    assert.equal(await page.locator('[data-page-status]').textContent(), '1 / 3'); assert.match(await summary(), /^Total rows 5(?: |$)/);
     await page.evaluate(() => p.widget.setPage(2)); await settle();
     assert.equal(await page.locator('.hgx__filter-input').first().inputValue(), '');
     assert.equal(await page.locator('.hgx-widget__filter').getAttribute('aria-expanded'), 'true');
@@ -865,7 +865,7 @@ try {
     await page.evaluate(() => {p.widget.setData([]);}); await settle();
     assert.equal(await page.locator('[data-page-status]').textContent(), '0 / 0');
     assert.equal(await page.locator('[data-page-action]:disabled').count(), 4);
-    assert.equal(await summary(), '전체 행 0');
+    assert.equal(await summary(), 'Total rows 0');
     await page.evaluate(() => {p.widget.setData(Array.from({length: 6}, (_, i) => ({a: `N${i + 1}`, b: i}))); p.widget.setPageSize(2); p.widget.setPage(3);});
     assert.deepEqual(await page.locator('.hgx__cell[data-column-index="0"]').allTextContents(), ['N5', 'N6']);
     await page.evaluate(() => p.widget.setData([{a: 'Only', b: 9}])); assert.equal(await page.locator('[data-page-status]').textContent(), '1 / 1');
@@ -902,9 +902,9 @@ try {
     }); await settle();
     assert.equal(await page.locator('.hgx-widget__filter').getAttribute('aria-expanded'), 'true');
     assert.equal(await page.locator('.hgx__filter-input').count(), 1);
-    assert.equal(await summary(), '전체 행 1');
+    assert.equal(await summary(), 'Total rows 1');
     await page.getByRole('button', {name: 'add silently'}).click(); await settle();
-    assert.equal(await summary(), '전체 행 2');
+    assert.equal(await summary(), 'Total rows 2');
   });
 
   await run('paging render callback reentry keeps the newest page and destroy stays terminal', async () => {

@@ -46,7 +46,7 @@ try {
     state.grid.on('error', event => state.errors.push(event.source));
   });
   await open();
-  await popup.getByRole('button', {name: '전체 선택 해제', exact: true}).click();
+  await popup.getByRole('button', {name: 'Clear all', exact: true}).click();
   for (const id of [1, 2]) await popup.locator('label').filter({hasText: `Person ${id}`}).locator('input').check();
   await apply.click();
   const result = await page.evaluate(() => ({rows: [...window.checkboxCallbackCheck.store].map(row => row.id),

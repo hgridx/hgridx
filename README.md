@@ -49,7 +49,7 @@ grid.mount(document.querySelector<HTMLElement>("#grid")!);
 // Call store.dispose() when its last consumer is done.
 ```
 
-Korean is the default UI language. The example sets `language: "en"` to use English.
+English is the default UI language. To choose another language, set `language` to `"ko"` (Korean), `"zh"` (Simplified Chinese), or `"ja"` (Japanese) in the constructor options.
 
 ## Run the demo locally
 

@@ -49,7 +49,7 @@ grid.mount(document.querySelector<HTMLElement>("#grid")!);
 // Store를 사용하는 마지막 소비자가 작업을 마치면 store.dispose()를 호출합니다.
 ```
 
-기본 UI 언어는 한국어입니다. 예제에서는 `language: "en"`을 지정하여 영어로 표시합니다.
+기본 UI 언어는 영어입니다. 생성 옵션의 `language`에 한국어(`"ko"`), 중국어 간체(`"zh"`), 일본어(`"ja"`)를 지정할 수 있습니다.
 
 ## 로컬에서 데모 실행
 

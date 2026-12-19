@@ -184,7 +184,7 @@ try {
             await root.locator('.hgx__header-option').nth(1).click();
             await root.locator('[data-action="sort-asc"]').click();
             await dragByMouse(page, headers.filter({hasText: 'B'}), headers.filter({hasText: 'C'}), {x: 145, y: 10});
-            assert.equal(await root.locator('.hgx__header-option').nth(2).getAttribute('title'), '오름차순 정렬됨');
+            assert.equal(await root.locator('.hgx__header-option').nth(2).getAttribute('title'), 'Sorted ASC');
             if (mode === 'api') {
                 await page.evaluate(async () => window.columnOrder.grid.resetColumnDefinitions());
                 await page.evaluate(() => new Promise(resolve => requestAnimationFrame(resolve)));
@@ -199,9 +199,9 @@ try {
             }
             assert.deepEqual(await page.evaluate(async () => [0, 1, 2].map(i => window.columnOrder.grid.getColumnDefinition(i).bind)), ['A', 'B', 'C']);
             const sorted = root.locator('.hgx__header-option').nth(1);
-            assert.equal(await sorted.getAttribute('title'), mode === 'column-default-all' ? '열 옵션' : '오름차순 정렬됨');
+            assert.equal(await sorted.getAttribute('title'), mode === 'column-default-all' ? 'Column options' : 'Sorted ASC');
             assert.equal(await sorted.textContent(), mode === 'column-default-all' ? '⋮' : '↑⋮');
-            assert.equal(await root.locator('.hgx__header-option').nth(2).getAttribute('title'), '열 옵션');
+            assert.equal(await root.locator('.hgx__header-option').nth(2).getAttribute('title'), 'Column options');
             assert.deepEqual(await page.evaluate(async () => [...window.columnOrder.store].map(row => row.B)), mode === 'column-default-all' ? [2, 1] : [1, 2]);
             sortResults.push(mode);
             await page.evaluate(async () => { window.columnOrder.grid.destroy(); window.columnOrder.wrapper.remove(); });

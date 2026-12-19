@@ -113,7 +113,7 @@ try {
   const tree = async () => (await cdp.send('Accessibility.getFullAXTree')).nodes.filter(n => !n.ignored);
   const initialTree = await tree(), grids = initialTree.filter(n => n.role?.value === 'grid');
   assert.equal(grids.length, 2);
-  assert.deepEqual(grids.map(n => n.name?.value), ['데이터 그리드', '데이터 그리드'], 'each Grid has its own accessible name');
+  assert.deepEqual(grids.map(n => n.name?.value), ['Data grid', 'Data grid'], 'each Grid has its own accessible name');
   await page.evaluate(() => {
     for (const f of a11y.fixtures) {
       a11y.check(f.root.tabIndex === 0 && f.root.querySelectorAll('.hgx__cell[tabindex]').length === 0, 'single data focus target');
@@ -200,7 +200,7 @@ try {
     a11y.check(other.root.getAttribute('aria-rowcount') === '0', 'empty row count');
   });
   assert.equal((await tree()).filter(n => n.role?.value === 'grid').length, 1);
-  assert.ok((await tree()).some(n => n.role?.value === 'StaticText' && n.name?.value === '표시할 데이터가 없습니다.'));
+  assert.ok((await tree()).some(n => n.role?.value === 'StaticText' && n.name?.value === 'No data available'));
   const cleanup = await page.evaluate(async () => {
     const f = a11y.fixtures[1];
     a11y.store.loadData([{id: 1, name: 'Reloaded', team: 'T', flag: true}]); await a11y.settle();

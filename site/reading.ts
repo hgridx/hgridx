@@ -63,8 +63,8 @@ function mountGuide(ui: Site, layout: HTMLElement): void {
     const apiDetails = scenarioApiDetails(ui, exampleApiEntries(section, entries, storeEventNames));
     if (apiDetails) section.append(apiDetails);
   };
-  const tabs = guideTabs.map(({id, title, intro}, index) => {
-    const link = ui.link(title, "guide", "#" + id);
+  const tabs = guideTabs.map(({id, title, menuTitle, intro}, index) => {
+    const link = ui.link(menuTitle ?? title, "guide", "#" + id);
     const panel = element("section", "guide-section");
     if (id === "overview" || id === "api") panel.classList.add("guide-section--wide");
     panel.id = id;
@@ -562,10 +562,10 @@ function mountGridSetup(ui: Site, setup: HTMLElement, appendScenario: AppendScen
 function mountStart(ui: Site, layout: HTMLElement): void {
   const reading = element("div", "reading");
   reading.append(ui.text(element("p"), [
-    'The default Grid language is Korean. Use language: "en" to switch to English.',
-    '그리드의 기본 UI 언어는 한국어입니다. language: "en"으로 영어를 선택할 수 있습니다.',
-    '表格默认使用韩语。设置 language: "en" 可切换到英语。',
-    'グリッドの既定の UI 言語は韓国語です。language: "en" で英語に切り替えられます。',
+    'The default Grid language is English. To choose another language, pass language: "ko", "zh", or "ja" in the Grid constructor options.',
+    '그리드의 기본 UI 언어는 영어입니다. 생성 옵션 language에 "ko", "zh", "ja"를 지정해 다른 언어를 선택할 수 있습니다.',
+    '表格默认使用英语。创建表格时，通过 language 选项指定 "ko"、"zh" 或 "ja" 可切换语言。',
+    'グリッドの既定の UI 言語は英語です。作成時の language オプションに "ko"、"zh"、"ja" を指定できます。',
   ]), ui.text(element("p"), [
     "Tested and validated in Edge, Chrome, and Firefox.",
     "Edge·Chrome·Firefox에서 테스트 및 검증하였습니다.",

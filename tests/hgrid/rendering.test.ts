@@ -923,7 +923,7 @@ test("HGridX renders flat Store rows, redraws from public notifications, and uns
     store.loadData([]);
     advanceTestFrame();
     assert.equal(body.children.length, 1);
-    assert.equal(body.children[0].children[0].textContent, "표시할 데이터가 없습니다.");
+    assert.equal(body.children[0].children[0].textContent, "No data available");
     assert.equal(body.children[0].children[0].style.width, "300px");
 
     grid.setNoDataMessage("Nothing here");
@@ -2046,18 +2046,18 @@ test("filter popup separates controls, keeps checkbox edits as a draft until App
     ]);
 
     const [header, searchRow, controls, list, footer] = popup.children;
-    assert.equal(header.children[0].children[0].textContent, "필터");
+    assert.equal(header.children[0].children[0].textContent, "Filter");
     assert.equal(header.children[0].children[1].textContent, "›");
     assert.ok(header.children[0].children[2].textContent);
     const closeButton = header.children[1];
     assert.equal(closeButton.textContent, "×");
-    assert.equal(closeButton.getAttribute("aria-label"), "필터 값 팝업 닫기");
+    assert.equal(closeButton.getAttribute("aria-label"), "Close filter values popup");
     const search = searchRow.children[0];
     assert.equal((search as unknown as {type: string}).type, "search");
-    assert.equal((search as unknown as {placeholder: string}).placeholder, "값 검색");
-    assert.deepEqual(controls.children.map(button => button.textContent), ["전체 선택", "전체 선택 해제"]);
+    assert.equal((search as unknown as {placeholder: string}).placeholder, "Search values");
+    assert.deepEqual(controls.children.map(button => button.textContent), ["Select all", "Clear all"]);
     assert.equal(list.className, "hgx__filter-popup-list");
-    assert.equal(footer.children[0].textContent, "적용");
+    assert.equal(footer.children[0].textContent, "Apply");
 
     const currentList = (): TestElement => {
       const current = popup.children.find(child => child.className === "hgx__filter-popup-list");
@@ -2079,7 +2079,7 @@ test("filter popup separates controls, keeps checkbox edits as a draft until App
 
     assert.equal(labels().length, 20);
     assert.equal(labels().filter(label => label.style.display === "block").length, 20);
-    const moreButton = list.children.find(child => child.textContent === "더 보기");
+    const moreButton = list.children.find(child => child.textContent === "More");
     assert.ok(moreButton);
     moreButton.fire("click");
     assert.equal(labels().filter(label => label.style.display === "block").length, 40);
@@ -2188,7 +2188,7 @@ test("option menu is owned by the Grid overlay, uses overlay-local coordinates, 
     assert.equal(closeButton.tagName, "button");
     assert.equal(closeButton.textContent, "×");
     assert.equal((closeButton as unknown as {type: string}).type, "button");
-    assert.equal(closeButton.getAttribute("aria-label"), "열 옵션 메뉴 닫기");
+    assert.equal(closeButton.getAttribute("aria-label"), "Close header options menu");
     const menuItems = menu.children[1];
     assert.equal(menu.children.length, 3);
     assert.equal(menuItems.className, "hgx__option-menu-items");
@@ -2646,10 +2646,10 @@ test("column reorder keeps the sort indicator on the sorted column", () => {
       const indicators = () => Array.from(getContent(wrapper).children[0].querySelectorAll(".hgx__header-option")) as unknown as Array<TestElement & {title:string}>;
       internal.handleOptionAction("sort-asc", 1);
       assert.deepEqual(store.getSort(), [{bind:"b",direction:"asc"}]);
-      assert.deepEqual(indicators().map(option=>option.title), ["열 옵션","오름차순 정렬됨","열 옵션"]);
+      assert.deepEqual(indicators().map(option=>option.title), ["Column options","Sorted ASC","Column options"]);
       internal.moveColumnRange({start: 1, count: 1}, 3);
       assert.deepEqual(store.getSort(), [{bind:"b",direction:"asc"}]);
-      assert.deepEqual(indicators().map(option=>option.title), ["열 옵션","열 옵션","오름차순 정렬됨"]);
+      assert.deepEqual(indicators().map(option=>option.title), ["Column options","Column options","Sorted ASC"]);
       assert.deepEqual([grid.getColumnBind(0), grid.getColumnBind(1), grid.getColumnBind(2)], ["a", "c", "b"]);
     } finally { grid.destroy(); }
   } finally { restore(); }
@@ -2669,11 +2669,11 @@ test("loading new rows clears the Header sort indicator with Store sorting", () 
       const indicator = () => (Array.from(getContent(wrapper).children[0].querySelectorAll(".hgx__header-option"))[0]) as unknown as TestElement & {title:string};
       internal.handleOptionAction("sort-asc", 0);
       assert.deepEqual(store.getSort(), [{bind:"a",direction:"asc"}]);
-      assert.equal(indicator().title,"오름차순 정렬됨");
+      assert.equal(indicator().title,"Sorted ASC");
       store.loadData([{a: 5}, {a: 2}]);
       assert.deepEqual(store.getSort(), []);
       advanceTestFrame();
-      assert.equal(indicator().title,"열 옵션");
+      assert.equal(indicator().title,"Column options");
       assert.equal(store.isSorted(), false);
     } finally { grid.destroy(); }
   } finally { restore(); }
@@ -4451,10 +4451,10 @@ for (const batch of [false,true]) test(`external sort reset clears Header indica
     const wrapper=new TestElement("div");grid.mount(wrapper as unknown as HTMLElement);
     (grid as any).handleOptionAction("sort-asc",0);
     const option=()=>getContent(wrapper).children[0].children.at(-1)!.children[0].children[1] as TestElement & {title:string};
-    assert.equal(option().title,"오름차순 정렬됨");
+    assert.equal(option().title,"Sorted ASC");
     if(batch) {store.suspendEvents();store.resetSort();store.resumeEvents();} else store.resetSort();
     advanceTestFrame();
-    assert.equal(option().title,"열 옵션");assert.equal(option().textContent,"\u22ee");
+    assert.equal(option().title,"Column options");assert.equal(option().textContent,"\u22ee");
     assert.deepEqual([...store].map(row=>row?.a),[2,1]);grid.destroy();
   } finally {restore();}
 });
@@ -4467,7 +4467,7 @@ for (const mode of ["api","column-default-all","column-init-fix"]) test(`bind re
     grid.updateColumnDefinition(0,{bind:"b"}); (grid as any).handleOptionAction("sort-asc",0);
     if(mode==="api") grid.resetColumnDefinitions();else (grid as any).handleOptionAction(mode,0);
     const option=getContent(wrapper).children[0].children.at(-1)!.children[0].children[1] as TestElement & {title:string};
-    assert.equal(grid.getColumnBind(0),"a");assert.equal(option.title,"열 옵션");
+    assert.equal(grid.getColumnBind(0),"a");assert.equal(option.title,"Column options");
     assert.equal(option.textContent,"\u22ee");assert.equal(store.isSorted(),mode!=="column-default-all");
     assert.deepEqual([...store].map(row=>row?.b),mode==="column-default-all"?[2,1]:[1,2]);grid.destroy();
   }finally{restore();}
@@ -4519,12 +4519,12 @@ for (const [action, target, sorted] of [
     assert.deepEqual([...store].map(row=>row?.a),sorted?[1,2]:[2,1]);
     assert.equal(grid.getColumnDefinition(target)?.width,target===0?100:120);
     const option = getContent(wrapper).children[0].children.at(-1)!.children[0].children[1] as TestElement & {title:string};
-    assert.equal(option.title,sorted?"오름차순 정렬됨":"열 옵션");
+    assert.equal(option.title,sorted?"Sorted ASC":"Column options");
     grid.destroy();
   } finally {restore();}
 });
 
-test("language catalogs normalize registration and selection with KO fallback", () => {
+test("language catalogs normalize registration and selection with EN fallback", () => {
   const restore = installDragTestDom();
   try {
     const grid = new HGridX([{bind: "a"}], new HGridXStore([{a: 1}]));
@@ -4532,17 +4532,25 @@ test("language catalogs normalize registration and selection with KO fallback", 
     const calls: Array<{lang: string; text: string}> = [];
     grid.setToastMessageHandler(message => {calls.push(message); return false;});
     const action = () => (grid as unknown as {handleOptionAction(action: string, column: number): void}).handleOptionAction("column-default", 0);
+    assert.equal(grid.getLanguage(), "en");
+    grid.setLanguage("ko");
+    grid.setLanguage();
+    assert.equal(grid.getLanguage(), "en");
     grid.setLanguage("not-registered"); action();
-    assert.equal(calls.at(-1)?.lang, "ko");
-    const ko = calls.at(-1)?.text;
+    assert.equal(calls.at(-1)?.lang, "en");
+    const en = calls.at(-1)?.text;
     grid.setLocaleMessages("pt-br", {columnReset: "Restaurado"});
-    action(); assert.equal(calls.at(-1)?.lang, "ko", "registration alone does not switch language");
+    action(); assert.equal(calls.at(-1)?.lang, "en", "registration alone does not switch language");
     grid.setLanguage("Pt-Br"); action();
+    assert.equal(grid.getMessage("columnOptions"), "Column options");
+    grid.setLocaleMessages("en", {columnOptions: "Options"});
+    assert.equal(grid.getMessage("columnOptions"), "Options");
+    assert.equal(grid.getMessage("unknownKey"), "unknownKey");
     assert.deepEqual(calls.at(-1), {key: "columnReset", text: "Restaurado", durationMs: 2500, lang: "pt-br"});
     grid.setLocaleMessages("PT-br", {allColumnsReset: "Tudo"});
     action(); assert.equal(calls.at(-1)?.text, "Restaurado", "merging preserves other catalog entries");
     grid.setLanguage("constructor"); action();
-    assert.equal(calls.at(-1)?.text, ko);
+    assert.equal(calls.at(-1)?.text, en);
     grid.destroy();
   } finally {restore();}
 });
@@ -4631,9 +4639,9 @@ test("changing a sorted bind invalidates only its Header indicator", () => {
     const wrapper = new TestElement("div"); grid.mount(wrapper as unknown as HTMLElement);
     (grid as any).handleOptionAction("sort-asc",0);
     const title=()=>((getContent(wrapper).children[0].children.at(-1)!.children[0].children[1]) as TestElement & {title:string}).title;
-    grid.updateColumnDefinition(0,{bind:"a",width:120});assert.equal(title(),"오름차순 정렬됨");
-    grid.updateColumnDefinition(1,{bind:"a"});assert.equal(title(),"오름차순 정렬됨");
-    grid.updateColumnDefinition(0,{bind:"b"});assert.equal(title(),"열 옵션");
+    grid.updateColumnDefinition(0,{bind:"a",width:120});assert.equal(title(),"Sorted ASC");
+    grid.updateColumnDefinition(1,{bind:"a"});assert.equal(title(),"Sorted ASC");
+    grid.updateColumnDefinition(0,{bind:"b"});assert.equal(title(),"Column options");
     assert.equal(store.isSorted(),true);assert.deepEqual([...store].map(row=>row?.a),[1,2]);
   } finally {grid.destroy();restore();}
 });

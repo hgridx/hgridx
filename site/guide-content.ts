@@ -1,5 +1,5 @@
 import type {GuideScenario} from "./guide-scenarios.js";
-import type {Copy} from "./i18n.js";
+import {gridCodes, type Copy} from "./i18n.js";
 import {shipmentOptions, values} from "./orders.js";
 import type {ExampleCode, Page} from "./ui.js";
 export {themeTopics} from "./theme-guide-content.js";
@@ -76,7 +76,7 @@ export const topics: Topic[] = [
       "처음 사용할 언어는 그리드 생성 옵션의 language로 지정하고, 실행 중에는 setLanguage로 바꿉니다. 미리보기에서 한국어와 영어로 전환하면 헤더의 정렬·필터 문구가 바뀝니다.",
       "创建表格时用 language 指定初始语言，挂载后用 setLanguage 切换。切换韩语和英语即可比较表头的排序与筛选文字。",
       "グリッドの作成時に language で初期言語を指定し、マウント後は setLanguage で切り替えます。韓国語と英語を切り替えて、見出しの並べ替え・絞り込みの文言を確認できます。"],
-    code: `const grid = new HGridX(columns, store, {language: "ko"});
+    code: `const grid = new HGridX(columns, store, {language: "$gridLanguage"});
 grid.mount(host);
 grid.setLanguage("en");
 grid.openHeaderOption();`, api: ["api-grid", "api-options"]
@@ -102,7 +102,7 @@ grid.setNoDataMessage(${JSON.stringify(t(emptyOrdersMessage))});`, api: ["api-gr
       "showToastMessage로 알림을 표시하고 setToastPosition으로 위치를 바꿉니다. 기본 표시 시간은 2,500ms입니다. 한 번만 시간을 바꾸려면 showToastMessage의 두 번째 인수로 밀리초 값을 전달하고, 기본 시간을 바꾸려면 생성 옵션에 toastDurationMs를 지정합니다.",
       "用 showToastMessage 显示通知，用 setToastPosition 调整位置。默认时长为 2500 毫秒。可为一次通知传入毫秒数，或在创建表格时用 toastDurationMs 设置默认值。",
       "showToastMessage で通知を表示し、setToastPosition で位置を変更します。既定の表示時間は 2500 ミリ秒です。通知ごとに変更する場合は第 2 引数にミリ秒を渡し、既定値を変更する場合は作成時に toastDurationMs を指定します。"],
-    code: t => `const grid = new HGridX(columns, store, {toastPosition: "bottom-right", toastDurationMs: 2500});
+    code: t => `const grid = new HGridX(columns, store, {language: "$gridLanguage", toastPosition: "bottom-right", toastDurationMs: 2500});
 grid.mount(host);
 grid.showToastMessage(${JSON.stringify(t(orderToast))}, 1000);`, api: ["api-grid", "api-options"]
   },
@@ -117,7 +117,7 @@ grid.showToastMessage(${JSON.stringify(t(orderToast))}, 1000);`, api: ["api-grid
       "allowScrollChaining を true にすると、グリッドの端に達した後もページをスクロールできます。プレビューのグリッドにポインターを置き、マウスホイールを下に回します。設定を切り替え、最下部での動作を比べてください。CSS 変数 --hgx-overscroll-behavior が設定よりも優先されます。"
     ],
     code: t => `// ${t(["Let the page keep scrolling when the grid reaches its edge.", "그리드 끝에 닿으면 페이지 스크롤로 이어갑니다.", "滚动到表格边缘时继续滚动页面。", "グリッドの端に達したらページ側のスクロールを続けます。"])}
-const grid = new HGridX(columns, store, {allowScrollChaining: true});
+const grid = new HGridX(columns, store, {language: "$gridLanguage", allowScrollChaining: true});
 grid.mount(host);`,
     highlights: ["allowScrollChaining", "--hgx-overscroll-behavior", "mount"], api: []
   },
@@ -255,7 +255,7 @@ const columns = [
   "열 정의 배열을 HGridX 생성자의 첫 번째 인수로 전달합니다.",
   "将列定义数组作为 HGridX 构造函数的第一个参数传入。",
   "列定義の配列を HGridX コンストラクターの第1引数に渡します。"])}
-const grid = new HGridX(columns, store, {headerHeight: [28, 32]});
+const grid = new HGridX(columns, store, {language: "$gridLanguage", headerHeight: [28, 32]});
 grid.mount(host);`, api: ["api-columns"], demo: "large", contract: "docs/usage.md#열과-좌표"
   },
   {
@@ -276,7 +276,7 @@ grid.mount(host);`, api: ["api-columns"], demo: "large", contract: "docs/usage.m
   {bind: "price", text: "Unit price", width: 115}
 ];
 // ${t(["Enable header dragging for column reordering.", "헤더를 드래그해 열 순서를 바꿀 수 있게 합니다.", "启用表头拖动以调整列顺序。", "見出しをドラッグして列順を変えられるようにします。"])}
-const grid = new HGridX(columns, store, {columnDraggable: true});
+const grid = new HGridX(columns, store, {language: "$gridLanguage", columnDraggable: true});
 grid.mount(host);`, api: ["api-options", "api-columns"]
   },
   {
@@ -291,7 +291,7 @@ grid.mount(host);`, api: ["api-options", "api-columns"]
       "拖动商品名称表头的右边缘可调整列宽。向左拖至列宽为 0 即可隐藏该列。要重新显示，向右拖动数量表头的左边缘。通过代码操作时，可在列定义中设置 width: 0，或在挂载后调用 setColumnWidth。如果隐藏列右侧没有可见列，请用 setColumnWidth 重新显示。",
       "商品名の見出しの右端をドラッグすると列幅を調整できます。左へ幅が 0 になるまでドラッグすると非表示になります。再表示するには、右隣の数量の見出しの左端を右へドラッグします。コードでは列定義に width: 0 を指定するか、マウント後に setColumnWidth で列幅を変更します。右隣に表示中の列がない場合は setColumnWidth で再表示できます。"],
     code: t => `const productColumn = {bind: "product", text: ${JSON.stringify(t(["Product", "상품명", "商品名称", "商品名"]))}, width: 0};
-const grid = new HGridX([productColumn, ...otherColumns], store);
+const grid = new HGridX([productColumn, ...otherColumns], store, {language: "$gridLanguage"});
 grid.mount(host);
 
 const productIndex = grid.getColumnIndex("product");
@@ -581,6 +581,7 @@ const stopLogging = store.on("valueChange", (_, {bind, oldValue, newValue}) => {
       "数据量大时，将完整数据保留在 Store 中，仅绘制所需区域。overscanRows 指定可见范围上下的缓冲行数。列较多时，开启 columnVirtualScroll 仅绘制所需正文列，并继续显示固定列。",
       "データ量が増えたら、全データは Store に保持し、必要な範囲だけを描画します。overscanRows は表示範囲の上下に事前描画する行数です。列が多い場合は columnVirtualScroll で必要な本文列だけを描画し、固定列は表示し続けます。"],
     code: t => `const grid = new HGridX(columns, store, {
+  language: "$gridLanguage",
   // ${t(["Draw up to 10 extra rows above and below the visible area.",
     "화면 위아래에 각각 최대 10개 행을 미리 그립니다.",
     "在可见范围上下各预绘制最多 10 行。",
@@ -601,7 +602,7 @@ grid.mount(host);`, api: ["api-options"], demo: "large"
       "현재 화면의 행 범위를 카운터나 다른 화면 요소에 표시하려면 getViewportInfo로 읽습니다. 미리 그린 여유 행은 범위에서 빠지고, visibleEndRowExclusive는 범위 바로 다음의 인덱스입니다.",
       "需要在计数器或其他控件中显示可见行范围时，使用 getViewportInfo。返回范围不含缓冲行，visibleEndRowExclusive 指向范围结束后的索引。",
       "カウンターなどに表示行範囲を表示する場合は getViewportInfo で取得します。余裕行は含まず、visibleEndRowExclusive は範囲直後のインデックスです。"],
-    code: t => `const grid = new HGridX(columns, store);
+    code: t => `const grid = new HGridX(columns, store, {language: "$gridLanguage"});
 grid.mount(host);
 // ${t(["Read the visible range after mounting, excluding buffered rows.",
   "마운트 후 여유 행을 제외한 실제 표시 범위를 읽습니다.",
@@ -641,7 +642,7 @@ if (viewport) {
     ],
     code: `import {HGridXWidget} from "@hgridx/core";
 
-const options = {};
+const options = {gridOptions: {language: "$gridLanguage"}};
 let widget = new HGridXWidget(columns, store, options);
 widget.mount(host);`, api: ["api-options", "api-widgets", "api-widget-options"], contract: "docs/widgets.md"
   },
@@ -665,7 +666,7 @@ widget.mount(host);`, api: ["api-options", "api-widgets", "api-widget-options"],
   "从内存订单数组中每页读取 5 行，从第 2 页开始显示。",
   "メモリ内の注文配列を 1 ページ 5 行に分け、2 ページ目から表示します。"])}
 const widget = new HGridXPagingWidget(columns, orders, {
-  gridOptions: {language: ${JSON.stringify(t(["en", "ko", "zh", "ja"]))}},
+  gridOptions: {language: ${JSON.stringify(t(gridCodes))}},
   page: 2,
   pageSize: 5,
   pageSizeOptions: [5, 10, 20]
@@ -686,7 +687,7 @@ widget.mount(host);`, api: ["api-widgets", "api-paging-widget"], contract: "docs
 
 let query = searchInput.value;
 const widget = new HGridXPagingWidget(columns, {
-  gridOptions: {language: ${JSON.stringify(t(["en", "ko", "zh", "ja"]))}},
+  gridOptions: {language: ${JSON.stringify(t(gridCodes))}},
   page: 2,
   pageSize: 5,
   pageSizeOptions: [5, 10, 20],
@@ -728,7 +729,7 @@ pagination.append(previous, status, next);
 
 function createPaging(slots, page = 1, pageSize = 5) {
   const paging = new HGridXPagingWidget(columns, orders, {
-    gridOptions: {language: ${JSON.stringify(t(["en", "ko", "zh", "ja"]))}},
+    gridOptions: {language: ${JSON.stringify(t(gridCodes))}},
     page, pageSize, pageSizeOptions: [5, 10, 20], slots
   });
   if (slots) {
@@ -769,7 +770,7 @@ const count = document.createTextNode("0");
 status.append(label, " ", count);
 
 const widget = new HGridXInfiniteWidget(columns, {
-  gridOptions: {language: ${JSON.stringify(t(["en", "ko", "zh", "ja"]))}, allowScrollChaining: false},
+  gridOptions: {language: ${JSON.stringify(t(gridCodes))}, allowScrollChaining: false},
   initialCursor: 0,
   limit: 20,
   threshold: 2,
@@ -797,16 +798,16 @@ const setupIntro: Copy = [
   "コンテナーを用意し、データと列定義をつないでグリッドを表示します。"
 ];
 
-export const guideTabs: {id: string; title: Copy; intro: Copy}[] = [
+export const guideTabs: {id: string; title: Copy; menuTitle?: Copy; intro: Copy}[] = [
   {id: "overview", title: ["Overview","개요","概览","概要"], intro: [
     "Start with the roles of the grid, store, and widgets, then build your first grid.",
     "그리드, 데이터 저장소, 위젯의 역할을 살펴보고 첫 그리드를 띄워 봅니다.",
     "了解表格、数据存储和组件的作用，然后创建第一个表格。",
     "グリッド、データストア、ウィジェットの役割を確認し、最初のグリッドを表示します。"
   ]},
-  {id: "setup", title: ["Grid setup","그리드 구성","配置表格","グリッドの設定"], intro: setupIntro},
+  {id: "setup", title: ["Grid setup","그리드 구성","配置表格","グリッドの設定"], menuTitle: ["Setup","그리드 구성","配置表格","グリッド設定"], intro: setupIntro},
   {
-    id: "columns", title: ["Columns and cells","열·셀 표시","列与单元格显示","列とセルの表示"],
+    id: "columns", title: ["Columns and cells","열·셀 표시","列与单元格显示","列とセルの表示"], menuTitle: ["Columns & Cells","열·셀 표시","列与单元格显示","列・セル"],
     intro: [
       "When creating an HGridX instance, pass an array of objects with the supported column properties as the first argument. The properties of each object set the column's heading, displayed value, color, and other options.",
       "HGridX를 생성할 때 첫 번째 인수로 약속된 속성 값을 가진 객체 배열을 전달합니다. 객체 배열의 각 속성에서 열의 제목, 표시할 값 또는 색상 등을 설정합니다.",
@@ -820,25 +821,25 @@ export const guideTabs: {id: string; title: Copy; intro: Copy}[] = [
     "选择主题预设，再按应用需要调整颜色和字体。",
     "テーマのプリセットを選び、アプリに合わせて色やフォントを調整します。"
   ]},
-  {id: "data", title: ["Data and queries","데이터 조회","数据与查询","データと検索"], intro: [
+  {id: "data", title: ["Data and queries","데이터 조회","数据与查询","データと検索"], menuTitle: ["Data & Queries","데이터 조회","数据与查询","データ検索"], intro: [
     "Load and update rows, then sort, filter, or export the current view.",
     "데이터를 불러오거나 변경하고, 조회 결과를 정렬·필터링하거나 CSV로 내보냅니다.",
     "加载和更新数据，再对当前结果排序、筛选或导出为 CSV。",
     "データを読み込んで更新し、表示結果を並べ替え、絞り込み、CSV に出力します。"
   ]},
-  {id: "events", title: ["Selection and events","선택·이벤트","选择与事件","選択とイベント"], intro: [
+  {id: "events", title: ["Selection and events","선택·이벤트","选择与事件","選択とイベント"], menuTitle: ["Selection & Events","선택·이벤트","选择与事件","選択・イベント"], intro: [
     "Select and copy cells, and use events to respond to user actions in the grid.",
     "셀을 선택하고 복사하는 방법과 그리드의 사용자 조작을 이벤트로 처리하는 방법을 살펴봅니다.",
     "了解如何选择和复制单元格，以及如何通过事件响应表格中的用户操作。",
     "セルを選択・コピーし、グリッドでのユーザー操作にイベントで応答する方法を確認します。"
   ]},
-  {id: "editing", title: ["Editing and saving events","편집·저장·이벤트","编辑与保存事件","編集・保存イベント"], intro: [
+  {id: "editing", title: ["Editing and saving events","편집·저장·이벤트","编辑与保存事件","編集・保存イベント"], menuTitle: ["Edit & Save","편집·저장·이벤트","编辑与保存事件","編集・保存"], intro: [
     "Configure cell editors, validate input, and collect changes for saving.",
     "셀 편집기를 설정하고, 입력값을 검증한 뒤 저장할 변경 내역을 모읍니다.",
     "配置单元格编辑器，验证输入并收集待保存的更改。",
     "セルエディターを設定し、入力を検証して保存する変更内容を集めます。"
   ]},
-  {id: "large-data", title: ["Large data scrolling","대용량 스크롤","大数据滚动","大規模データのスクロール"], intro: [
+  {id: "large-data", title: ["Large data scrolling","대용량 스크롤","大数据滚动","大規模データのスクロール"], menuTitle: ["Large Data","대용량 스크롤","大数据滚动","大規模データ"], intro: [
     "Use row and column virtualization and check which rows are visible while scrolling.",
     "행·열 가상화를 적용하고 스크롤 중 화면에 표시되는 행 범위를 확인합니다.",
     "应用行列虚拟化，并在滚动时查看可见行范围。",
@@ -850,19 +851,19 @@ export const guideTabs: {id: string; title: Copy; intro: Copy}[] = [
     "组件以 HGridX 为基础，扩展了工具栏、汇总、分页和随滚动追加行等功能。",
     "ウィジェットは HGridX を拡張し、ツールバー、集計、ページ切り替え、スクロールに応じた行の追加などの機能を備えたコンポーネントです。"
   ]},
-  {id: "frameworks", title: ["Vue and React integration","Vue·React 연결","Vue 与 React 集成","Vue・React 連携"], intro: [
+  {id: "frameworks", title: ["Vue and React integration","Vue·React 연결","Vue 与 React 集成","Vue・React 連携"], menuTitle: ["Vue & React","Vue·React 연결","Vue 与 React 集成","Vue・React"], intro: [
     "Use the Vue and React examples to mount and clean up a grid with the component lifecycle.",
     "Vue와 React 예제에서 컴포넌트의 생명주기에 맞춰 그리드를 연결하고 정리하는 방법을 살펴봅니다.",
     "通过 Vue 和 React 示例了解如何随组件生命周期挂载和清理表格。",
     "Vue と React の例で、コンポーネントのライフサイクルに合わせてグリッドをマウントし、解放する方法を確認します。"
   ]},
-  {id: "troubleshooting", title: ["Troubleshooting","문제 해결","问题排查","トラブルシューティング"], intro: [
+  {id: "troubleshooting", title: ["Troubleshooting","문제 해결","问题排查","トラブルシューティング"], menuTitle: ["Solutions","문제 해결","问题排查","問題解決"], intro: [
     "Find your symptom and check its likely cause in the grid setup or options.",
     "겪고 있는 증상을 찾아 그리드 구성과 옵션에서 확인할 부분을 살펴봅니다.",
     "按出现的现象查找表格配置和选项中需要检查的项目。",
     "症状から、グリッドの設定やオプションで確認すべき箇所を探します。"
   ]},
-  {id: "api", title: ["API reference","API 레퍼런스","API 参考","API リファレンス"], intro: [
+  {id: "api", title: ["API reference","API 레퍼런스","API 参考","API リファレンス"], menuTitle: ["API","API 레퍼런스","API 参考","API"], intro: [
     "Look up supported options, methods, events, and types.",
     "사용할 수 있는 옵션, 메서드, 이벤트, 타입을 찾아봅니다.",
     "查阅可用的选项、方法、事件和类型。",
@@ -1127,7 +1128,9 @@ const columns = [
 ];
 
 // ${t(["Create the grid from the columns and store, then mount it.", "열 설정과 Store로 HGridX를 만들고 컨테이너에 연결합니다.", "用列设置和 Store 创建 HGridX，再将其挂载到容器。", "列設定と Store で HGridX を作り、コンテナーに取り付けます。"])}
-const grid = new HGridX(columns, store);
+const grid = new HGridX(columns, store, {
+  language: "${t(gridCodes)}" // ${t(["Default: English. Also supports ko, zh, ja.", "기본값: 영어. ko, zh, ja도 지원합니다.", "默认：英语。也支持 ko、zh、ja。", "既定：英語。ko、zh、ja にも対応します。"])}
+});
 grid.mount(document.querySelector("#orders"));`
   };
 }
@@ -1209,7 +1212,7 @@ if (!host) throw new Error("Missing #orders-grid");
   "传入列定义、Store 和选项来创建表格。",
   "列定義、Store、作成時のオプションを渡してグリッドを作ります。"])}
 const grid = new HGridX(columns, store, {
-  language: "${setupOptions.language}",
+  language: "${t(gridCodes)}", // ${t(["Default: English. Also supports ko, zh, ja.", "기본값: 영어. ko, zh, ja도 지원합니다.", "默认：英语。也支持 ko、zh、ja。", "既定：英語。ko、zh、ja にも対応します。"])}
   rowHeight: ${setupOptions.rowHeight},
   headerHeight: ${setupOptions.headerHeight},
   theme: ${objectLiteral(setupOptions.theme)}

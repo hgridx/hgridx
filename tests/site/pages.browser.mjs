@@ -179,6 +179,18 @@ const viewport = page => page.locator("#grid .hgx__viewport");
 const status = (page, pattern) => page.waitForFunction(value => document.querySelector("#demo-status")?.textContent.includes(value), pattern);
 const lang = (page, code) => page.waitForFunction(value => document.documentElement.lang === value, code);
 const languageSelect = page => page.locator("#site-language");
+async function assertExampleLanguage(scope, locale) {
+  const language = locale === "zh-Hans" ? "zh" : locale;
+  const snippets = (await scope.locator("pre code").allTextContents())
+    .filter(code => /new HGridX(?:Widget|PagingWidget|InfiniteWidget)?\(/.test(code));
+  assert.ok(snippets.length > 0);
+  for (const code of snippets) {
+    assert.doesNotMatch(code, /\$gridLanguage/);
+    const languages = [...code.matchAll(/\blanguage:\s*"([^"]+)"/g)].map(match => match[1]);
+    assert.ok(languages.length > 0, code);
+    assert.ok(languages.every(value => value === language), code);
+  }
+}
 const nextFrame = page => page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
 const waitGrid = page => page.locator(".hgx__cell").first().waitFor();
 const widgetFilter = page => page.locator("#grid .hgx-widget__top .hgx-widget__filter");
@@ -405,6 +417,7 @@ try {
     }
     await languageSelect(page).selectOption("ko");
     await lang(page, "ko");
+    await assertExampleLanguage(page, "ko");
     assert.deepEqual(await taskSteps.allTextContents(), [
       "필터 열기 → 배송 상태 열 메뉴 → 필터 → 전체 선택 해제 → 배송 중 선택 → 적용",
       "단가 열 메뉴 → 내림차순 정렬",
@@ -511,6 +524,7 @@ try {
     assert.equal(await dataCell(page, 3, 2).evaluate(cell => getComputedStyle(cell).color), "rgb(180, 35, 24)");
     await languageSelect(page).selectOption("zh-Hans");
     await lang(page, "zh-Hans");
+    await assertExampleLanguage(page, "zh-Hans");
     assert.equal(await dataCell(page, 3, 3).textContent(), "5");
     assert.equal(await dataCell(page, 3, 3).getAttribute("aria-selected"), "true");
     await page.locator("#mark-delete").click();
@@ -618,6 +632,7 @@ try {
       await languageSelect(page).selectOption(language);
       await lang(page, language);
       assert.ok((await start.locator(".start-component-summary").textContent()).startsWith(summary));
+      await assertExampleLanguage(start, language);
     }
     await languageSelect(page).selectOption("zh-Hans");
     await lang(page, "zh-Hans");
@@ -796,6 +811,11 @@ try {
       assert.equal(await code.getByRole("button", {name: "Copy code", exact: true}).isVisible(), true);
     }
     assert.equal(await guidePanel.getByRole("grid").count(), 0);
+    await assertExampleLanguage(guidePanel, "en");
+    await languageSelect(page).selectOption("ja");
+    await lang(page, "ja");
+    await assertExampleLanguage(guidePanel, "ja");
+    await languageSelect(page).selectOption("en");
     await guideTabs.first().click();
     await guidePanel.getByRole("heading", {name: "HGridX essentials"}).waitFor();
     assert.match(await jsExample.locator("pre code").textContent(), /\/\/ Put the rows loaded by the application/);
@@ -815,6 +835,7 @@ try {
     const createCode = createSource.locator("pre");
     assert.equal(await createCode.isVisible(), true);
     assert.match(await createCode.textContent(), /grid\.mount\(host\)/);
+    await assertExampleLanguage(guidePanel, "ko");
     assert.match(await createCode.textContent(), /\{bind: "orderId", text: "Order no\.", width: 140\}/);
     assert.match(await createCode.textContent(), /theme: \{preset: "blue"/);
     assert.doesNotMatch(await createCode.textContent(), /\{"(?:bind|preset)"/);
@@ -893,6 +914,7 @@ try {
       await languageSelect(page).selectOption(language);
       await lang(page, language);
       assert.equal(await page.locator("#guide-heading-theme").textContent(), name);
+      await assertExampleLanguage(guidePanel, language);
     }
     await page.setViewportSize({width: 390, height: 844});
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
@@ -1068,8 +1090,13 @@ try {
       ["ja", "このページの内容", "注意", "トラブルシューティング", "トピックまたは API を検索", "検索結果がありません。"],
       ["ko", "이 페이지의 주제", "주의", "문제 해결", "주제 또는 API 검색", "검색 결과가 없습니다."]
     ];
+    await page.setViewportSize({width: 1280, height: 900});
     for (const [locale, tocTitle, caution, troubleshootingTitle, placeholder, noMatches] of localized) {
       await languageSelect(page).selectOption(locale);
+      const menu = await guideTabs.evaluateAll(links => links.map(link => ({top: link.offsetTop, right: link.getBoundingClientRect().right})));
+      assert.equal(menu.length, 12);
+      assert.equal(new Set(menu.map(link => link.top)).size, 1, `Guide menu wraps in ${locale}`);
+      assert.ok(menu.every(link => link.right <= 1280), `Guide menu overflows in ${locale}`);
       assert.equal(await outline.locator(".guide-outline-title").textContent(), tocTitle);
       assert.equal(await page.locator("#example-read .guide-callout strong").first().textContent(), caution);
       assert.equal(await page.locator("#guide-heading-troubleshooting").textContent(), troubleshootingTitle);
@@ -1080,6 +1107,7 @@ try {
       await searchInput.press("Escape");
       await page.waitForFunction(() => document.activeElement.id === "site-search");
     }
+    await page.setViewportSize({width: 1440, height: 900});
     await page.keyboard.press("Control+k");
     const searchInput = page.getByRole("combobox", {name: "주제 또는 API 검색"});
     await searchInput.fill("실제 높이");

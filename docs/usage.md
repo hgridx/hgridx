@@ -121,7 +121,7 @@ const changes = store.getUpdatedDataObject();
 
 `setValue`는 true=실제 변경, false=무변경·검증 거부·재진입 중단, null=잘못된 행/bind다. false만으로 검증 실패를 단정하지 않는다. getRowData/getData의 row는 live 참조다. 직접 속성을 바꾸면 CUD·validation·알림을 거치지 않는다. getData()는 표시 순서이며 getData(true)는 정렬·필터를 무시한 기본 순서다. 둘 다 삭제 제외·수정값 반영이며 배열만 복사한다.
 
-기본 UI 언어는 한국어(`"ko"`)다. `language: "en"`으로 영어를 선택할 수 있다.
+기본 UI 언어는 영어(`"en"`)다. 생성 옵션 `language: "ko"`로 한국어를 선택할 수 있으며 `zh`, `ja`도 지원한다.
 
 대량 변경에는 batch를 사용한다. Grid.setEnabled(false)는 단순 알림 중지가 아니라 사용자 입력·편집·스크롤 렌더까지 중지한다. Store.suspendEvents()는 validation callback과 notification 제어이며 같은 기능이 아니다.
 
@@ -351,7 +351,7 @@ grid.setLocaleMessages('en', {sortAscApplied: 'Sorted'});
 grid.setLanguage('en');
 ```
 
-payload는 HGridXToastMessage의 key/text/durationMs/lang이며 반환 객체의 durationMs도 밀리초다. false 반환은 기본 알림 억제, 문자열 반환은 표시 문구 교체다. 언어 등록·선택은 대소문자를 구분하지 않고 소문자로 정규화한다. 미등록 코드는 ko로 선택하며 등록만으로 언어를 바꾸지 않는다. 선택 catalog에 없는 메시지는 ko→key 순서로 fallback한다.
+payload는 HGridXToastMessage의 key/text/durationMs/lang이며 반환 객체의 durationMs도 밀리초다. false 반환은 기본 알림 억제, 문자열 반환은 표시 문구 교체다. 언어 등록·선택은 대소문자를 구분하지 않고 소문자로 정규화한다. 미등록 코드는 en으로 선택하며 등록만으로 언어를 바꾸지 않는다. 선택 catalog에 없는 메시지는 en→key 순서로 fallback한다.
 
 생성 옵션에는 columnDraggable(기본 false), columnVirtualScroll(기본 false), `selectionBackgroundColor`와 `selectionTextColor`가 있다. 선택 색상 옵션은 공개 CSS 변수보다 우선한다. 빈 데이터는 현재 언어의 기본 문구를 사용한다. `noDataMessage`나 `setNoDataMessage`에 문자열 또는 언어별 객체를 전달해 재정의할 수 있다.
 
@@ -382,7 +382,7 @@ wrapper.style.setProperty('--hgx-fixed-pin-opacity', '0.35');
 
 토스트 위치는 생성 옵션 `toastPosition` 또는 `grid.setToastPosition(position)`으로 지정한다. `top-left`, `top-center`, `top-right`, `bottom-left`, `bottom-center`, `bottom-right`를 지원하며 기본값은 `top-center`다. 위쪽 토스트는 Header 아래에 배치한다. 토스트를 클릭하면 즉시 닫히고, 그대로 두면 표시 시간이 지난 뒤 자동으로 닫힌다.
 
-생성 옵션 `language` 또는 `grid.setLanguage(code)`로 ko, en, zh(간체), ja 및 등록한 언어를 선택한다. `messages` 옵션과 `setLocaleMessages(code, map)`은 메시지를 등록하거나 덮어쓴다. 코드는 대소문자를 구분하지 않으며, 누락 메시지는 ko를 거쳐 key로 대체한다. `getLanguage()`는 적용 언어를 소문자로 반환한다. `getMessage(key, {column: "고객명"})` 형태로 `{column}`처럼 이름이 있는 자리표시자를 치환할 수 있다. `onMessagesChanged(listener)`는 언어 및 적용 메시지 변경에 대한 구독 해제 함수를 반환한다. Widget에서는 `gridOptions.language`, `gridOptions.messages`, `widget.grid.setLanguage()`를 사용한다.
+생성 옵션 `language` 또는 `grid.setLanguage(code)`로 ko, en, zh(간체), ja 및 등록한 언어를 선택한다. `messages` 옵션과 `setLocaleMessages(code, map)`은 메시지를 등록하거나 덮어쓴다. 코드는 대소문자를 구분하지 않으며, 누락 메시지는 en을 거쳐 key로 대체한다. `getLanguage()`는 적용 언어를 소문자로 반환한다. `getMessage(key, {column: "고객명"})` 형태로 `{column}`처럼 이름이 있는 자리표시자를 치환할 수 있다. `onMessagesChanged(listener)`는 언어 및 적용 메시지 변경에 대한 구독 해제 함수를 반환한다. Widget에서는 `gridOptions.language`, `gridOptions.messages`, `widget.grid.setLanguage()`를 사용한다.
 
 CSV는 필터·정렬된 Store의 커밋 값과 보이는 바인딩 열을 현재 표시 순서로 읽는다. `values: "display"`는 셀의 텍스트 서식을 사용하고 체크박스는 `true` 또는 `false`로 내보낸다. 반복값과 `cellRenderCallback`이 적용되기 전의 서식 값을 내보낸다. 기본 옵션은 `values: "raw"`, `header: true`, `bom: true`, `delimiter: ","`, `lineEnding: "\r\n"`, `sanitizeFormula: true`다. 수식 방지 옵션은 위험 문자로 시작하는 문자열 헤더와 값에 작은따옴표를 앞에 붙인다.
 

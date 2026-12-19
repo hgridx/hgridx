@@ -42,7 +42,7 @@ try {
     assert.equal(state.sorted, action !== 'sort-clear');
     assert.equal(state.message, action === 'sort-asc' ? 'sortAscApplied' : action === 'sort-desc' ? 'sortDescApplied' : 'sortCleared');
     assert.deepEqual(state.info, action === 'sort-clear' ? [] : [{bind: 'name', direction: action === 'sort-asc' ? 'asc' : 'desc'}]);
-    assert.equal(await option.getAttribute('title'), action === 'sort-clear' ? '열 옵션' : action === 'sort-asc' ? '오름차순 정렬됨' : '내림차순 정렬됨');
+    assert.equal(await option.getAttribute('title'), action === 'sort-clear' ? 'Column options' : action === 'sort-asc' ? 'Sorted ASC' : 'Sorted DESC');
   }
   await page.evaluate(() => window.inferredSortCheck.store.loadData([
     {name: null}, {name: '11'}, {name: 10}, {name: undefined}, {name: 2}, {name: NaN}, {name: '2'}

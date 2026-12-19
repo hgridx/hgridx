@@ -6,7 +6,7 @@ import reactComponent from "./framework-samples/react/HGridXComponent.jsx?raw";
 import reactApp from "./framework-samples/react/App.jsx?raw";
 import reactPaging from "./framework-samples/react/AppPaging.jsx?raw";
 import reactMain from "./framework-samples/react/main.jsx?raw";
-import type {Copy} from "./i18n.js";
+import {gridCodes, type Copy} from "./i18n.js";
 import {codeBlock, element, guideParagraph, type ExampleCode, type Site} from "./ui.js";
 
 const install = "npm install @hgridx/core";
@@ -81,7 +81,7 @@ const updateWidgetNote = "// A destroyed instance ignores setData().";
 
 function sampleCode(source: string, notes: readonly (readonly [string, Copy])[]): ExampleCode {
   return t => {
-    let code = source.replace(/\r\n/g, "\n");
+    let code = source.replace(/\r\n/g, "\n").replaceAll('language: "en"', `language: ${JSON.stringify(t(gridCodes))}`);
     for (const [statement, copy] of notes) {
       const note = "// " + t(copy);
       if (statement.startsWith("// ")) {

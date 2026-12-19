@@ -4,18 +4,18 @@ import {shipmentOptions, values} from "./orders.js";
 import type {ExampleCode} from "./ui.js";
 
 const recreateWidget = `widget.destroy();
-widget = new HGridXWidget(columns, store, options);
+widget = new HGridXWidget(columns, store, {...options, gridOptions: {...options.gridOptions, language: "$gridLanguage"}});
 widget.mount(host);`;
 
 // Replace callbacks that contain preview UI plumbing with equivalent API examples.
 // Each array follows the order of the corresponding preview buttons.
 export const guideInteractionCode: Partial<Record<GuideScenario, readonly ExampleCode[]>> = {
   create: [
-    `const tallerOptions = {...grid.getInitialOptions(), language: grid.getLanguage(), rowHeight: 44, headerHeight: 48};
+    `const tallerOptions = {...grid.getInitialOptions(), language: "$gridLanguage", rowHeight: 44, headerHeight: 48};
 grid.destroy();
 grid = new HGridX(columns, store, tallerOptions);
 grid.mount(container);`,
-    `const originalHeights = {...grid.getInitialOptions(), language: grid.getLanguage(), rowHeight: 28, headerHeight: 36};
+    `const originalHeights = {...grid.getInitialOptions(), language: "$gridLanguage", rowHeight: 28, headerHeight: 36};
 grid.destroy();
 grid = new HGridX(columns, store, originalHeights);
 grid.mount(container);`
@@ -37,7 +37,7 @@ grid.openHeaderOption();`,
     t => `grid.setNoDataMessage(${JSON.stringify(t(emptyOrdersMessage))});
 store.loadData([]);`,
     `store.loadData(orders);
-const options = {...grid.getInitialOptions(), language: grid.getLanguage()};
+const options = {...grid.getInitialOptions(), language: "$gridLanguage"};
 grid.destroy();
 grid = new HGridX(columns, store, options);
 grid.mount(host);`
@@ -47,7 +47,7 @@ grid.mount(host);`
     t => `grid.setToastPosition("bottom-right");
 grid.showToastMessage(${JSON.stringify(t(orderToast))});`,
     t => `grid.showToastMessage(${JSON.stringify(t(orderToast))}, 1000);`,
-    `const options = {...grid.getInitialOptions(), language: grid.getLanguage()};
+    `const options = {...grid.getInitialOptions(), language: "$gridLanguage"};
 grid.destroy();
 grid = new HGridX(columns, store, options);
 grid.mount(host);`
@@ -56,7 +56,7 @@ grid.mount(host);`
     `grid.destroy();
 store.dispose();`,
     `store = new HGridXStore(originalRows);
-grid = new HGridX(columns, store, options);
+grid = new HGridX(columns, store, {...options, language: "$gridLanguage"});
 grid.mount(container);`
   ],
   columns: [
@@ -170,23 +170,20 @@ console.log(store.getUpdatedDataObject());`
   virtual: [
     `const currentOptions = grid.getInitialOptions();
 const columnVirtualScroll = !currentOptions.columnVirtualScroll;
-const language = grid.getLanguage();
 grid.destroy();
-grid = new HGridX(columns, store, {...currentOptions, language, columnVirtualScroll});
+grid = new HGridX(columns, store, {...currentOptions, language: "$gridLanguage", columnVirtualScroll});
 grid.mount(container);`,
     `const optionsBeforeChange = grid.getInitialOptions();
 const overscanRows = optionsBeforeChange.overscanRows === 3 ? 10 : 3;
-const currentLanguage = grid.getLanguage();
 grid.destroy();
-grid = new HGridX(columns, store, {...optionsBeforeChange, language: currentLanguage, overscanRows});
+grid = new HGridX(columns, store, {...optionsBeforeChange, language: "$gridLanguage", overscanRows});
 grid.mount(container);`
   ],
   chaining: [
     `const options = grid.getInitialOptions();
 const allowScrollChaining = !options.allowScrollChaining;
-const language = grid.getLanguage();
 grid.destroy();
-grid = new HGridX(columns, store, {...options, language, allowScrollChaining});
+grid = new HGridX(columns, store, {...options, language: "$gridLanguage", allowScrollChaining});
 grid.mount(host);`
   ],
   scroll: [

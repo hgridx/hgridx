@@ -21,7 +21,7 @@ try {
   const action=name=>menu.locator(`[data-action="${name}"]`);
   const open=()=>root.locator('.hgx__header-option').first().click();
   await open();
-  assert.equal(await menu.getAttribute('aria-label'),'열 옵션: 고객명');
+  assert.equal(await menu.getAttribute('aria-label'),'Column options: 고객명');
   assert.equal(await menu.locator('.hgx__option-menu-column-name').textContent(),'고객명');
   assert.equal(await menu.locator('[role="group"]').count(),4);
   assert.equal(await action('sort-clear').isDisabled(),true);
@@ -49,7 +49,7 @@ try {
   assert.equal(await page.evaluate(()=>window.headerDesign.store.isSorted()),false);
   assert.deepEqual(await page.evaluate(()=>[...window.headerDesign.store].map(row=>row.name)),['홍길동','김하나']);
   await page.evaluate(()=>window.headerDesign.store.filterData(row=>row.score===10));
-  await open();assert.equal(await action('filter').textContent(),'필터 · 적용됨');
+  await open();assert.equal(await action('filter').textContent(),'Filter · Active');
   assert.equal(await action('filter-clear').isEnabled(),true);
   await action('filter-clear').click();await open();
   assert.equal(await action('filter-clear').isDisabled(),true);
@@ -91,7 +91,7 @@ try {
   assert.equal(await name.getAttribute('title'),longName);
   assert.equal(await name.evaluate(element=>getComputedStyle(element).textOverflow),'ellipsis');
   assert.equal(await name.evaluate(element=>element.scrollWidth>element.clientWidth),true);
-  assert.equal(await menu.getAttribute('aria-label'),`열 옵션: ${longName}`);
+  assert.equal(await menu.getAttribute('aria-label'),`Column options: ${longName}`);
   await page.keyboard.press('Escape');
   await page.evaluate(()=>{window.headerDesign.wrapper.style.width='180px';window.headerDesign.wrapper.style.height='180px';});
   await open();

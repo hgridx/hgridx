@@ -103,7 +103,7 @@ await withPage0(async ({page, errors, results, settle, cell, point, run, menu, f
       const labels = page.locator('.hgx__filter-popup-list label');
       assert.deepEqual((await labels.allTextContents()).slice(0, 2), ['12', '24']);
       assert.equal(await labels.count(), 3);
-      await page.getByRole('button', {name: '전체 선택 해제', exact: true}).click();
+      await page.getByRole('button', {name: 'Clear all', exact: true}).click();
       await labels.filter({hasText: /^12$/}).locator('input').check();
       await page.locator('.hgx__filter-popup-apply').click();
       assert.deepEqual(await displayed(), ['c', 'a']);

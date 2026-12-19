@@ -37,7 +37,7 @@ export interface HGridXOptions extends GridHeightOptions {
   theme?: HGridXThemeOptions;
   /** Empty-state message. Omit it to use the default message for the current language. */
   noDataMessage?: HGridXNoDataMessage;
-  /** Initial UI language. Input is case-insensitive. Both the default and the fallback for unknown codes are "ko". */
+  /** Initial UI language. Input is case-insensitive. Both the default and the fallback for unknown codes are "en". */
   language?: HGridXLanguage;
   /** Message overrides by language. Language codes are case-insensitive. */
   messages?: Record<string, HGridXMessages>;
@@ -193,7 +193,7 @@ interface DisplayTypeInfo {
 const obsoleteCellRender = Symbol("obsolete cell render");
 
 /** Built-in language hints; custom catalogs may use any language code. */
-export type HGridXLanguage = "ko" | "en" | "zh" | "ja" | "KO" | "EN" | "ZH" | "JA" | (string & {});
+export type HGridXLanguage = "en" | "en" | "zh" | "ja" | "KO" | "EN" | "ZH" | "JA" | (string & {});
 /** UI message overrides keyed by message key. */
 export type HGridXMessages = Partial<Record<HGridXMessageKey | (string & {}), string>>;
 /** A single empty-state message or messages by language. */
@@ -875,7 +875,7 @@ export class HGridX<T extends object = Record<string, unknown>> {
   private toastElement: HTMLElement | null = null;
   private toastTimer: ReturnType<typeof setTimeout> | null = null;
   private toastHandler: HGridXToastHandler | null = null;
-  private lang = "ko";
+  private lang = "en";
   private readonly messages = createMessageCatalog();
   private readonly messageBindings = new WeakMap<HTMLElement, Array<() => void>>();
   private readonly messageListeners = new Set<() => void>();
@@ -2211,10 +2211,10 @@ export class HGridX<T extends object = Record<string, unknown>> {
   /** Returns the current UI language code in lowercase. */
   getLanguage(): HGridXLanguage { return this.lang; }
 
-  /** Looks up text in the current language and substitutes named placeholders. Falls back to ko and then to the key. */
+  /** Looks up text in the current language and substitutes named placeholders. Falls back to en and then to the key. */
   getMessage(key: HGridXMessageKey | (string & {}), params: Readonly<Record<string, string | number>> = {}): string {
     const current = this.messages[this.lang];
-    const fallback = this.messages.ko;
+    const fallback = this.messages.en;
     const text = (Object.hasOwn(current, key) ? current[key] : undefined) ??
       (Object.hasOwn(fallback, key) ? fallback[key] : undefined) ?? key;
     return text.replace(/\{(\w+)\}/g, (placeholder, name: string) => Object.hasOwn(params, name) ? String(params[name]) : placeholder);
@@ -2227,10 +2227,10 @@ export class HGridX<T extends object = Record<string, unknown>> {
     return () => { this.messageListeners.delete(listener); };
   }
 
-  /** Selects the UI language. Codes are case-insensitive and normalized to lowercase. Unknown codes fall back to ko. */
-  setLanguage(lang: HGridXLanguage = "ko"): void {
+  /** Selects the UI language. Codes are case-insensitive and normalized to lowercase. Unknown codes fall back to en. */
+  setLanguage(lang: HGridXLanguage = "en"): void {
     const code = lang.toLowerCase();
-    const next = Object.hasOwn(this.messages, code) ? code : "ko";
+    const next = Object.hasOwn(this.messages, code) ? code : "en";
     if (next === this.lang || this.destroyed) return;
     this.lang = next;
     this.refreshMessages();
@@ -2241,7 +2241,7 @@ export class HGridX<T extends object = Record<string, unknown>> {
     if (this.destroyed) return;
     const code = lang.toLowerCase();
     this.messages[code] = {...this.messages[code], ...Object.fromEntries(Object.entries(messageMap).filter((entry): entry is [string, string] => typeof entry[1] === "string"))};
-    if (code === this.lang || code === "ko") this.refreshMessages();
+    if (code === this.lang || code === "en") this.refreshMessages();
   }
 
   private bindMessage(node: HTMLElement, key: HGridXMessageKey, attribute?: string,

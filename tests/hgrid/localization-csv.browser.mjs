@@ -13,7 +13,7 @@ try {
   await page.evaluate(async source => {
     window.api = await import(source);
     const store = new api.HGridXStore([{a: null}, {a: '(빈 값)'}, {a: 'content'}]);
-    const grid = new api.HGridX([{bind: 'a', editType: 'text'}], store, {language: 'en', toastPosition: 'bottom-right'});
+    const grid = new api.HGridX([{bind: 'a', editType: 'text'}], store, {toastPosition: 'bottom-right'});
     window.f = {grid, store};
     grid.mount(document.querySelector('#host'));
     grid.openHeaderOption();
@@ -63,7 +63,7 @@ try {
     f.store.loadData([]);
   });
   await page.waitForFunction(() => document.querySelector('.hgx__empty-cell')?.textContent === 'Không có dữ liệu');
-  assert.equal(await page.evaluate(() => f.grid.getMessage('columnOptions')), '열 옵션');
+  assert.equal(await page.evaluate(() => f.grid.getMessage('columnOptions')), 'Column options');
   await page.evaluate(() => f.grid.setNoDataMessage({vi: 'Trống', ja: '空'}));
   assert.equal(await page.locator('.hgx__empty-cell').textContent(), 'Trống');
   await page.evaluate(() => f.grid.setLanguage('ja'));
@@ -94,7 +94,7 @@ try {
   }), true);
   await page.evaluate(() => {
     const widget = new api.HGridXPagingWidget([{bind: 'a'}], [{a: 1}], {
-      gridOptions: {language: 'en', messages: {en: {openFilter: 'Show filters'}}}
+      gridOptions: {messages: {en: {openFilter: 'Show filters'}}}
     });
     widget.mount(document.querySelector('#host'));
     window.widget = widget;

@@ -1,4 +1,4 @@
-import {translate, type Copy, type Language} from "./i18n.js";
+import {gridCodes, translate, type Copy, type Language} from "./i18n.js";
 
 export type Page = "home" | "tour" | "basic" | "editing" | "large" | "start" | "guide" | "enterprise";
 export const routes: Record<Page, string> = {
@@ -154,8 +154,11 @@ export function codeBlock(ui: Site, code: ExampleCode, highlights?: readonly str
   const block = element("div", "site-code-block");
   const pre = plainCodeBlock(typeof code === "string" ? code : "", highlights);
   const content = pre.querySelector("code")!;
-  if (typeof code === "function") {
-    ui.localize(() => renderExampleCode(content, code(copy => ui.t(copy)), highlights));
+  if (typeof code === "function" || code.includes('"$gridLanguage"')) {
+    ui.localize(() => {
+      const example = typeof code === "function" ? code(copy => ui.t(copy)) : code;
+      renderExampleCode(content, example.replaceAll('"$gridLanguage"', JSON.stringify(ui.t(gridCodes))), highlights);
+    });
   }
   const button = element("button", "site-code-copy");
   const status = element("output", "site-code-status");

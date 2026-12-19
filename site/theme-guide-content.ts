@@ -16,7 +16,7 @@ export const themeTopics: readonly ThemeTopic[] = [
   "초기 프리셋을 지정한 뒤 setTheme으로 바꿉니다.",
   "先指定初始预设，再用 setTheme 更改。",
   "初期プリセットを指定し、setTheme で変更します。"])}
-const grid = new HGridX(columns, store, {theme: {preset: "blue"}});
+const grid = new HGridX(columns, store, {language: "$gridLanguage", theme: {preset: "blue"}});
 grid.setTheme({preset: "teal"});
 
 // ${t(["Pass the initial Widget theme in gridOptions.",
@@ -24,7 +24,7 @@ grid.setTheme({preset: "teal"});
   "在 gridOptions 中传入组件的初始主题。",
   "ウィジェットの初期テーマを gridOptions に指定します。"])}
 const widget = new HGridXWidget(columns, store, {
-  gridOptions: {theme: {preset: "indigo"}}
+  gridOptions: {language: "$gridLanguage", theme: {preset: "indigo"}}
 });
 widget.grid.setTheme({preset: "slate"});`,
     keywords: ["theme", "setTheme", "gridOptions"]
@@ -111,6 +111,7 @@ grid.setTheme();`,
       "選択セルに専用の色を適用するには、作成時に selectionBackgroundColor と selectionTextColor を指定します。公開 CSS 変数やテーマで生成される選択色より先に適用されます。"
     ],
     code: t => `const grid = new HGridX(columns, store, {
+  language: "$gridLanguage",
   theme: {preset: "violet"},
   // ${t(["Set the selection background and text colors over the theme defaults.",
     "선택 영역의 배경색과 글자색을 테마 기본값 위에 적용합니다.",
@@ -196,7 +197,7 @@ if (colors.headerTextColor && colors.headerBackgroundColor) {
     "초기 테마는 gridOptions에 넣고 불투명한 HEX 색을 사용합니다.",
     "将初始主题放在 gridOptions 中，并使用不透明的十六进制颜色。",
     "初期テーマは gridOptions に置き、不透明な 16 進数の色を使います。"])}
-  gridOptions: {theme: {primaryColor: "#0F766E", fontFamily: "Georgia, serif"}}
+  gridOptions: {language: "$gridLanguage", theme: {primaryColor: "#0F766E", fontFamily: "Georgia, serif"}}
 });
 // ${t(["Carry forward the font and other theme settings when changing the color.",
   "색을 바꿀 때 기존 글꼴과 나머지 테마 설정도 함께 전달합니다.",
