@@ -1,6 +1,6 @@
 ﻿import assert from "node:assert/strict";
 import test from "node:test";
-import {legacyStructuralRowRange, virtualRowRange} from "../../src/virtualRowRange.js";
+import {structuralHitTestRowRange, virtualRowRange} from "../../src/virtualRowRange.js";
 
 test("virtual range includes partial rows with zero overscan and clamps the last viewport", () => {
   const first = virtualRowRange(100, 24, 58, 13, 0);
@@ -32,11 +32,11 @@ test("range conserves total height and covers all visible pixels while DOM count
 });
 
 
-test("legacy structural hit testing preserves the fixed buffer independently of DOM overscan allocation", () => {
-  assert.deepEqual(legacyStructuralRowRange(100, 24, 208, 0, 10), {start: 0, end: 29});
-  assert.deepEqual(legacyStructuralRowRange(100, 24, 208, 490, 10), {start: 10, end: 39});
-  assert.deepEqual(legacyStructuralRowRange(100, 24, 208, 2192, 10), {start: 72, end: 100});
-  assert.deepEqual(legacyStructuralRowRange(0, 24, 208, 0, 10), {start: 0, end: 0});
+test("structural hit testing preserves the fixed buffer independently of DOM overscan allocation", () => {
+  assert.deepEqual(structuralHitTestRowRange(100, 24, 208, 0, 10), {start: 0, end: 29});
+  assert.deepEqual(structuralHitTestRowRange(100, 24, 208, 490, 10), {start: 10, end: 39});
+  assert.deepEqual(structuralHitTestRowRange(100, 24, 208, 2192, 10), {start: 72, end: 100});
+  assert.deepEqual(structuralHitTestRowRange(0, 24, 208, 0, 10), {start: 0, end: 0});
 });
 
 test("asymmetric overscan preserves coverage and total height at both ends and fractional rows", () => {

@@ -19,7 +19,7 @@ try {
   await page.addStyleTag({url: `${base}/src/HGridX.css`});
   const result = await page.evaluate(async () => {
     const {HGridX, HGridXStore} = await import('/src/index.ts');
-    const {virtualRowRange, legacyStructuralRowRange} = await import('/src/virtualRowRange.ts');
+    const {virtualRowRange, structuralHitTestRowRange} = await import('/src/virtualRowRange.ts');
     const check = (condition, message) => { if (!condition) throw Error(message); };
     const settle = async () => { for (let i = 0; i < 3; i++) await new Promise(requestAnimationFrame); };
     const wrapper = document.createElement('div'); wrapper.style.cssText = 'width:600px;height:300px;margin-top:0.37px'; document.body.append(wrapper);
@@ -46,7 +46,7 @@ try {
           check(cell.classList.contains('hgx__cell--selected') === selected && cell.getAttribute('aria-selected') === String(selected), 'selection/ARIA');
         }
       }
-      const structural = legacyStructuralRowRange(store.getRowCount(), 24, wrapper.clientHeight - grid.headerHeight, viewport.scrollTop, 10);
+      const structural = structuralHitTestRowRange(store.getRowCount(), 24, wrapper.clientHeight - grid.headerHeight, viewport.scrollTop, 10);
       check(grid.structuralRange.start === structural.start && grid.structuralRange.end === structural.end, 'structural hit testing changed');
       return {start: expected.start, end: expected.end, count: rows.length, top: viewport.scrollTop, callbacks};
     };

@@ -74,7 +74,7 @@ test("queries return isolated arrays, live row references and dirty column order
   assert.deepEqual(store.getChangedColumns(0), []);
 });
 
-test("insertion preserves the legacy numeric rowPosition in base and transformed views", () => {
+test("insertion preserves the numeric rowPosition in base and transformed views", () => {
   for (const transform of ["base", "sort", "filter"] as const) {
     const store = new HGridXStore([{a: 1}, {a: 2}, {a: 3}]);
     if (transform === "sort") store.setSort([{bind: "a"}]);

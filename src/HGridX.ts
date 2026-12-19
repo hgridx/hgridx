@@ -5,7 +5,7 @@ import {resolveGridTheme, themeScopes, type HGridXThemeOptions} from "./HGridXTh
 import type {HGridXEventMap, HGridXEventName, HGridXEventListener} from "./events.js";
 export type {HGridXEventMap, HGridXEventName, HGridXEventListener} from "./events.js";
 import {revealScrollOffset} from "./scrollOffset.js";
-import {legacyStructuralRowRange, virtualRowRange} from "./virtualRowRange.js";
+import {structuralHitTestRowRange, virtualRowRange} from "./virtualRowRange.js";
 import {MAX_SCROLL_HEIGHT, isLargeRowCount, scrollGeometry, projectScroll, logicalScroll, matchesScrollGoal, projectRowRange,
   type ScrollGeometry, type ScrollGoal} from "./largeRowScroll.js";
 import {HGridXStore, sortFilterValues, type HGridXStoreReader} from "./HGridXStore.js";
@@ -1645,10 +1645,10 @@ export class HGridX<T extends object = Record<string, unknown>> {
       }
     }
     if (!(this.selectedCells instanceof RowBandSelectionModel)) {
-      const legacy = this.selectedCells as unknown as Set<string>;
+      const selectedCellKeys = this.selectedCells as unknown as Set<string>;
       const changed = new Set<string>([
-        ...[...this.renderedSelectedCells].filter(key => !legacy.has(key)),
-        ...[...legacy].filter(key => !this.renderedSelectedCells.has(key))
+        ...[...this.renderedSelectedCells].filter(key => !selectedCellKeys.has(key)),
+        ...[...selectedCellKeys].filter(key => !this.renderedSelectedCells.has(key))
       ]);
       for (const key of changed) {
         const [row, col] = key.split(":").map(Number);
@@ -2459,7 +2459,7 @@ export class HGridX<T extends object = Record<string, unknown>> {
       // Subsequent notifications use the pending viewport, just as they used
       // the preceding synchronous render before Store DOM work was batched.
       const headerHeight = this.renderedRange?.headerHeight ?? 0;
-      this.structuralRange = legacyStructuralRowRange(this.dataStore.getRowCount(), this.heightOptions.rowHeight,
+      this.structuralRange = structuralHitTestRowRange(this.dataStore.getRowCount(), this.heightOptions.rowHeight,
         Math.max(0, (this.wrapper?.clientHeight ?? 0) - headerHeight),
         this.pendingRenderScrollTop ?? this.verticalOffset(), this.heightOptions.overscanRows);
       this.invalidate("body");
@@ -2699,8 +2699,8 @@ export class HGridX<T extends object = Record<string, unknown>> {
   restoreScroll(): void {
     if (!this.canNavigate()) return;
     const visibleRows = Math.floor(Math.max(0, this.wrapper!.clientHeight - this.getHeaderHeight()) / this.heightOptions.rowHeight);
-    const legacyMaximum = Math.max(0, (Math.max(this.dataStore.getRowCount() - visibleRows, 0) - 1) * this.heightOptions.rowHeight);
-    const target = Math.min(Math.floor((this.pendingRenderScrollTop ?? this.renderedScrollTop) / this.heightOptions.rowHeight) * this.heightOptions.rowHeight, legacyMaximum);
+    const maximumRestoreScrollTop = Math.max(0, (Math.max(this.dataStore.getRowCount() - visibleRows, 0) - 1) * this.heightOptions.rowHeight);
+    const target = Math.min(Math.floor((this.pendingRenderScrollTop ?? this.renderedScrollTop) / this.heightOptions.rowHeight) * this.heightOptions.rowHeight, maximumRestoreScrollTop);
     this.cancelScrollFrame();
     this.renderBody(true, target);
   }
@@ -4013,7 +4013,7 @@ export class HGridX<T extends object = Record<string, unknown>> {
         previous.count === rowCount &&
         Math.floor(this.renderedScrollTop / this.heightOptions.rowHeight) === Math.floor(range.scrollTop / this.heightOptions.rowHeight)) {
       this.renderedRange = {start: range.start, end: range.end, count: rowCount, viewportHeight, headerHeight};
-      this.structuralRange = legacyStructuralRowRange(rowCount, this.heightOptions.rowHeight, structuralViewportHeight, range.scrollTop, this.heightOptions.overscanRows);
+      this.structuralRange = structuralHitTestRowRange(rowCount, this.heightOptions.rowHeight, structuralViewportHeight, range.scrollTop, this.heightOptions.overscanRows);
       if (this.largeScroll) {
         this.renderSpacer(this.bottomSpacer, 0);
         this.renderSpacer(this.topSpacer, range.top); this.renderSpacer(this.bottomSpacer, range.bottom);
@@ -4239,7 +4239,7 @@ export class HGridX<T extends object = Record<string, unknown>> {
     if (scrollLeft !== null) this.setHorizontalScrollPosition(scrollLeft);
     else this.retainedScrollLeft = verifyScrollTop ? this.scrollContainer?.scrollLeft ?? 0 : initialScrollLeft;
     this.renderedRange = {start: range.start, end: range.end, count: rowCount, viewportHeight, headerHeight};
-    this.structuralRange = legacyStructuralRowRange(rowCount, this.heightOptions.rowHeight, structuralViewportHeight, range.scrollTop, this.heightOptions.overscanRows);
+    this.structuralRange = structuralHitTestRowRange(rowCount, this.heightOptions.rowHeight, structuralViewportHeight, range.scrollTop, this.heightOptions.overscanRows);
     this.updateActiveDescendant();
     if (largeMoved) this.onScroll();
     if (directional && !this.destroyed) this.scheduleOverscanRestore();

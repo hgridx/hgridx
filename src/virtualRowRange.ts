@@ -12,11 +12,11 @@ export function virtualRowRange(count: number, rowHeight: number, viewportHeight
   return {start, end, top: start * rowHeight, bottom: (count - end) * rowHeight, scrollTop: offset, maxScrollTop};
 }
 
-/** Legacy row-event hit testing uses its fixed buffer, independently of our DOM window. */
-export function legacyStructuralRowRange(count: number, rowHeight: number, viewportHeight: number, scrollTop: number, overscan: number) {
+/** Structural row-event hit testing uses a fixed buffer independent of the DOM window. */
+export function structuralHitTestRowRange(count: number, rowHeight: number, viewportHeight: number, scrollTop: number, overscan: number) {
   if (count === 0) return {start: 0, end: 0};
   const capacity = Math.min(Math.floor(Math.max(0, viewportHeight) / rowHeight) + overscan * 2, count);
   const start = Math.min(Math.max(Math.floor(Math.max(0, scrollTop) / rowHeight) - overscan, 0), count - capacity);
-  // Legacy render stores an inclusive end index; expose a half-open range here.
+  // The structural hit test includes the final buffered row; return a half-open range.
   return {start, end: Math.min(start + capacity, count - 1) + 1};
 }

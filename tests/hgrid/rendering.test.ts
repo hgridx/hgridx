@@ -3803,7 +3803,7 @@ test("hidden created rows retain sorted/filtered scroll and batch refreshes only
 });
 
 
-test("structural scroll decisions preserve legacy buffer hit testing at the DOM window boundary", () => {
+test("structural scroll decisions preserve fixed-buffer hit testing at the DOM window boundary", () => {
   const previousHTMLElement = globalThis.HTMLElement;
   const previousDocument = globalThis.document;
   Object.assign(globalThis, {HTMLElement: TestElement, document: {createElement: (tag: string) => new TestElement(tag)}});
@@ -3812,7 +3812,7 @@ test("structural scroll decisions preserve legacy buffer hit testing at the DOM 
     const grid = new HGridX([{bind: "id"}], store);
     const wrapper = new TestElement("div");grid.mount(wrapper as unknown as HTMLElement);
     const root = getScrollContainer(wrapper);const body = root.children[0].children[2];
-    // DOM has [0,16), while legacy's front-loaded buffer is [0,26).
+    // The DOM range is [0,16), while the structural buffer is [0,26).
     assert.equal(body.children.length, 16);
     store.deleteRow(20);
     assert.equal(root.scrollTop, 0);
@@ -3878,7 +3878,7 @@ test("horizontal reveal excludes fixed prefix width and preserves fixed cell scr
   } finally { restore(); }
 });
 
-test("scroll navigation synchronously reveals rows and columns and restores legacy row boundaries", () => {
+test("scroll navigation synchronously reveals rows and columns and restores row boundaries", () => {
   const previousHTMLElement = globalThis.HTMLElement;
   const previousDocument = globalThis.document;
   Object.assign(globalThis, {HTMLElement: TestElement, document: {createElement: (tag: string) => new TestElement(tag)}});

@@ -231,7 +231,7 @@ try {
       for (const o of observed) { assert.equal(o.actual, o.physical); assert.equal(o.writes, 0); }
     });
 
-    await run('small logical targets survive projection rounding and restore keeps legacy row rules', async () => {
+    await run('small logical targets survive projection rounding and restore snaps to row boundaries', async () => {
       await page.evaluate(() => { make(6000); f.grid.ensureCellVisible(3000, 0); f.grid.ensureCellVisible(2900, 0); }); await settle();
       await page.evaluate(async () => {
         const initial = f.events.at(-1).scrollTop;
