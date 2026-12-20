@@ -1,7 +1,5 @@
 import type {Copy} from "./i18n.js";
-import {element, type Site} from "./ui.js";
-
-const contactEmail = "hgridx@gmail.com";
+import {contactEmail, element, type Site} from "./ui.js";
 
 const features: {title: Copy; description: Copy}[] = [
   {

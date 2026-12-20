@@ -947,9 +947,25 @@ code { font-family: ui-monospace, Consolas, monospace; }
 @media (min-width: 760px) and (min-height: 650px) {
   [data-page="tour"] > .site-footer { position: sticky; bottom: 0; z-index: 1; }
 }
-.site-footer .container, .site-footer__links { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem .65rem; }
+.site-footer .container, .site-footer__identity, .site-footer__links { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem .65rem; }
 .site-footer .container { justify-content: space-between; padding-block: .625rem; }
 .site-footer strong { color: var(--accent); font-size: 1.1rem; font-weight: 800; letter-spacing: -.035em; }
+.site-footer__contact {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .2rem .5rem;
+  min-width: 0;
+  max-width: 100%;
+  padding: .2rem 0 .2rem .8rem;
+  border-inline-start: 1px solid #c6d2e3;
+  color: var(--accent);
+  font-size: .875rem;
+  text-decoration: none;
+}
+.site-footer__contact-label { color: var(--muted); font-size: .8rem; font-weight: 550; }
+.site-footer__contact-address { font-weight: 650; overflow-wrap: anywhere; }
+.site-footer__contact:is(:hover, :focus-visible) .site-footer__contact-address { text-decoration: underline; }
 .site-footer__links a {
   padding: .3rem .55rem;
   border-radius: 6px;

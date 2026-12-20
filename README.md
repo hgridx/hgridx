@@ -4,6 +4,8 @@
 
 HGridX is a framework-agnostic TypeScript data grid for JSON rows already in browser memory. The grid uses div elements and applies sorting and filtering to the data in memory. Your app handles fetching and saving data.
 
+[![HGridX demo with cell selection, summary totals, fixed columns, CSV export, and filtering](docs/images/hgridx-demo.png)](https://hgridx.github.io/hgridx/)
+
 `HGridX` (grid) · `HGridXStore` (data) · `HGridXWidget` family (grid with toolbar and summary)
 
 | Component | Role and Store ownership |
@@ -50,6 +52,8 @@ grid.mount(document.querySelector<HTMLElement>("#grid")!);
 ```
 
 English is the default UI language. To choose another language, set `language` to `"ko"` (Korean), `"zh"` (Simplified Chinese), or `"ja"` (Japanese) in the constructor options.
+
+[![HGridX order editing demo with row change tracking and conditional cell styling](docs/images/hgridx-editing.png)](https://hgridx.github.io/hgridx/demo/editing/)
 
 ## Run the demo locally
 

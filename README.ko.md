@@ -4,6 +4,8 @@
 
 HGridX는 브라우저 메모리의 JSON 배열을 div 기반 그리드로 표시하고 조작하는 TypeScript 라이브러리입니다. 정렬과 필터는 메모리의 데이터에 적용하며 서버 조회와 저장은 앱에서 처리합니다.
 
+[![HGridX 데모 — 셀 선택, 합계 집계, 열 고정, CSV 내보내기와 필터](docs/images/hgridx-demo.png)](https://hgridx.github.io/hgridx/)
+
 `HGridX`(그리드) · `HGridXStore`(데이터) · `HGridXWidget` 계열(그리드 + 도구 모음·집계)
 
 | 구성 요소 | 역할과 Store 관계 |
@@ -50,6 +52,8 @@ grid.mount(document.querySelector<HTMLElement>("#grid")!);
 ```
 
 기본 UI 언어는 영어입니다. 생성 옵션의 `language`에 한국어(`"ko"`), 중국어 간체(`"zh"`), 일본어(`"ja"`)를 지정할 수 있습니다.
+
+[![HGridX 업무용 편집 데모 — 변경 행 표시와 조건부 셀 스타일](docs/images/hgridx-editing.png)](https://hgridx.github.io/hgridx/demo/editing/)
 
 ## 로컬에서 데모 실행
 

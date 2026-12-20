@@ -334,6 +334,7 @@ try {
         const footer = page.locator("footer.site-footer");
         assert.ok(await footer.evaluate(node => node.getBoundingClientRect().bottom >= innerHeight - 1), path);
         assert.equal(await footer.locator("strong").textContent(), "HGridX");
+        assert.equal(await footer.getByRole("link", {name: "Contact hgridx@gmail.com"}).getAttribute("href"), "mailto:hgridx@gmail.com");
         const footerNav = footer.getByRole("navigation", {name: "Footer links"});
         assert.equal(await footerNav.getByRole("link", {name: "GitHub", exact: true}).getAttribute("href"), "https://github.com/hgridx/hgridx");
         assert.equal(await footerNav.getByRole("link", {name: "Getting started", exact: true}).count(), 0);
@@ -1204,12 +1205,12 @@ try {
     await languageSelect(page).selectOption("en");
     await exerciseLarge(page, base);
 
-    for (const [locale, expected, firstLine] of [
-      ["en-US", "en", "As much as memory allows,"],
-      ["ko-KR", "ko", "메모리가 허락하는 만큼,"],
-      ["zh-CN", "zh-Hans", "内存允许多少，"],
-      ["ja-JP", "ja", "メモリが許すかぎり、"],
-      ["fr-FR", "en", "As much as memory allows,"]
+    for (const [locale, expected, firstLine, contactLabel] of [
+      ["en-US", "en", "As much as memory allows,", "Contact"],
+      ["ko-KR", "ko", "메모리가 허락하는 만큼,", "문의"],
+      ["zh-CN", "zh-Hans", "内存允许多少，", "联系我们"],
+      ["ja-JP", "ja", "メモリが許すかぎり、", "お問い合わせ"],
+      ["fr-FR", "en", "As much as memory allows,", "Contact"]
     ]) {
       const auto = await browser.newContext({locale});
       const example = await auto.newPage();
@@ -1217,6 +1218,7 @@ try {
       await example.goto(base);
       await lang(example, expected);
       assert.equal(await languageSelect(example).inputValue(), expected);
+      assert.equal(await example.locator(".site-footer__contact-label").textContent(), contactLabel);
       const headline = example.locator(".hero h1");
       const lines = (await headline.textContent()).split("\n");
       assert.equal(lines.length, 2);

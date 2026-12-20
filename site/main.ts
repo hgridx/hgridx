@@ -1,6 +1,6 @@
 import "./style.css";
 import {gridCodes, initialLanguage, languageNames, languages, saveLanguage, type Language} from "./i18n.js";
-import {demoTitle, element, Site, source, sourceRoot, titles, type Page} from "./ui.js";
+import {contactEmail, demoTitle, element, Site, source, sourceRoot, titles, type Page} from "./ui.js";
 import {mountSearch} from "./guide-search.js";
 
 const page = document.body.dataset.page as Page;
@@ -58,13 +58,21 @@ const footerLinks = element("nav", "site-footer__links");
 ui.localize(() => footerLinks.setAttribute("aria-label", ui.t(["Footer links", "하단 링크", "页脚链接", "フッターリンク"])));
 const product = element("strong");
 product.textContent = "HGridX";
+const contact = element("a", "site-footer__contact");
+contact.href = `mailto:${contactEmail}`;
+const contactLabel = ui.text(element("span", "site-footer__contact-label"), ["Contact", "문의", "联系我们", "お問い合わせ"]);
+const contactAddress = element("span", "site-footer__contact-address");
+contactAddress.textContent = contactEmail;
+contact.append(contactLabel, " ", contactAddress);
+const footerIdentity = element("div", "site-footer__identity");
+footerIdentity.append(product, contact);
 footerLinks.append(
   ui.link(["npm Package", "npm 패키지", "npm 软件包", "npm パッケージ"], new URL("https://www.npmjs.com/package/@hgridx/core")),
   ui.link(["GitHub", "GitHub", "GitHub", "GitHub"], new URL(sourceRoot)),
   ui.link(["MIT License", "MIT 라이선스", "MIT 许可证", "MIT ライセンス"], new URL(source("LICENSE"))),
   ui.link(["Explore Enterprise", "기업용으로 확장하기", "了解企业版扩展", "エンタープライズ拡張を見る"], "enterprise", "", "site-footer__enterprise"),
 );
-footerBody.append(product, footerLinks);
+footerBody.append(footerIdentity, footerLinks);
 footer.append(footerBody);
 main.after(footer);
 if (page === "tour") {

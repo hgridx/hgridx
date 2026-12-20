@@ -5,6 +5,7 @@ export const routes: Record<Page, string> = {
   home: "", tour: "tour/", basic: "demo/", editing: "demo/editing/", large: "demo/large-data/", start: "getting-started/", guide: "guide/", enterprise: "enterprise/"
 };
 export const sourceRoot = "https://github.com/hgridx/hgridx";
+export const contactEmail = "hgridx@gmail.com";
 const sourceRef = import.meta.env.VITE_SITE_SOURCE_REF || "HEAD";
 export const source = (path: string) => sourceRoot + "/blob/" + sourceRef + "/" + path;
 
