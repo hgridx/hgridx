@@ -24,14 +24,15 @@ export function mountDemo(ui: Site, main: HTMLElement, kind: Demo): void {
   }
   const panel = element("section", "demo-panel");
   panel.id = "demo";
+  const introduction = element("div", "demo-introduction");
   const heading = ui.text(element("h1"), titles[kind]);
   const controls = element("div", kind === "editing" ? "demo-row-actions" : "toolbar controls");
   const appearance = element("div", "toolbar controls");
   const titleRow = element("div", "demo-title-row");
   titleRow.append(heading, appearance);
-  panel.append(titleRow);
-  panel.append(ui.text(element("p", "demo-task"), task[kind]));
-  if (kind === "basic") panel.append(ui.text(element("p"), [
+  introduction.append(titleRow);
+  introduction.append(ui.text(element("p", "demo-task"), task[kind]));
+  if (kind === "basic") introduction.append(ui.text(element("p"), [
     "Product names turn red when the quantity is 4 or more, demonstrating conditional cell styling.",
     "수량이 4개 이상인 상품명은 조건부 셀 스타일 예시로 빨간색으로 표시합니다.",
     "数量达到 4 件时，商品名称以红色显示，用于演示条件单元格样式。",
@@ -44,7 +45,7 @@ export function mountDemo(ui: Site, main: HTMLElement, kind: Demo): void {
       step.append(ui.text(element("strong"), label), " ", ui.text(element("span"), path));
       steps.append(step);
     }
-    panel.append(steps);
+    introduction.append(steps);
   }
   const summary = element("output", "status"), note = element("p", "status");
   summary.id = "demo-status";
@@ -58,10 +59,11 @@ export function mountDemo(ui: Site, main: HTMLElement, kind: Demo): void {
   const gridHeading = ui.text(element("h2", "visually-hidden"), ["Order grid", "주문 그리드", "订单表格", "注文グリッド"]);
   if (kind === "large") {
     controls.classList.add("demo-large-controls");
-    panel.append(controls, gridHeading, host);
+    introduction.append(controls);
   } else if (kind === "editing") {
-    panel.append(note, gridHeading, host);
-  } else panel.append(gridHeading, host);
+    introduction.append(note);
+  }
+  panel.append(introduction, gridHeading, host);
   const code = element("details", "example"), codeLinks = element("div", "links");
   const guide = kind === "basic" ? "filter" : kind === "large" ? "columns" : "editing";
   codeLinks.append(ui.link(sourceLabel, new URL(source("site/demos.ts"))), ui.link(guideLabel, "guide", "#" + guide));

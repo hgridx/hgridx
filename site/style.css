@@ -13,7 +13,13 @@
   --dark: #111e37;
 }
 * { box-sizing: border-box; }
-body { margin: 0; }
+body {
+  margin: 0;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+#main { flex: 1 0 auto; }
 a { color: var(--accent); text-underline-offset: .17em; }
 button, select { font: inherit; }
 button, select, .action {
@@ -355,6 +361,7 @@ p { margin-block: .65rem; }
   margin-block: 1.15rem;
 }
 .demo-panel { isolation: isolate; margin-block: .6rem .4rem; padding-block-end: .5rem; }
+.demo-introduction { display: flow-root; }
 .demo-panel + .example { margin-block: .4rem 0; padding-block-start: .6rem; }
 .demo-panel h1, .demo-panel h2, .guide-section h2 { margin-block-start: 0; }
 [data-page="large"] .demo-task {
@@ -426,9 +433,16 @@ p { margin-block: .65rem; }
   padding-inline: 8px;
   padding-block-end: 8px;
 }
-.demo-task-steps + .grid-host,
-.demo-task-steps + #demo-note[hidden] + .grid-host { margin-block-start: .3rem; }
 .demo-panel .grid-host { margin-block-end: 0; }
+@media (min-width: 760px) {
+  .demo-introduction { min-height: 16rem; }
+  .demo-panel .grid-host { margin-block-start: .3rem; }
+}
+@media (min-width: 1200px) {
+  .demo-introduction { min-height: 13rem; }
+  [data-page="large"] .demo-task { max-width: none; }
+  .demo-row-counts { flex-basis: auto; padding-block-end: 0; border-block-end: 0; }
+}
 .grid-host[data-size="preview"] { height: 225px; padding-inline: 0; }
 .grid-host .shipment { border-radius: 4px; padding: 1px 6px; color: #194675; background: #eaf2ff; }
 .grid-host .shipment[data-in-transit] { color: #174a42; background: #dff5ee; }

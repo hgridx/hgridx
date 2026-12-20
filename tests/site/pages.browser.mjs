@@ -311,6 +311,7 @@ try {
       assert.match(documents, /# HGridX 제품 범위/);
       assert.match(documents, /## HGridXStore/);
       assert.match(documents, /## 독립 실행 예제/);
+      const demoBounds = [];
       for (const path of routes) {
         assert.equal((await page.goto(root + path)).status(), 200);
         await page.locator("main h1").waitFor();
@@ -331,6 +332,7 @@ try {
         await page.keyboard.press("Enter");
         assert.equal(await page.evaluate(() => document.activeElement.id), "main");
         const footer = page.locator("footer.site-footer");
+        assert.ok(await footer.evaluate(node => node.getBoundingClientRect().bottom >= innerHeight - 1), path);
         assert.equal(await footer.locator("strong").textContent(), "HGridX");
         const footerNav = footer.getByRole("navigation", {name: "Footer links"});
         assert.equal(await footerNav.getByRole("link", {name: "GitHub", exact: true}).getAttribute("href"), "https://github.com/hgridx/hgridx");
@@ -341,11 +343,19 @@ try {
         assert.equal(await footerNav.getByRole("link", {name: "Explore Enterprise", exact: true}).getAttribute("href"), root + "enterprise/");
         const hasSubnav = path.startsWith("demo/") || path === "guide/";
         assert.equal(await page.locator(".demo-nav").count(), hasSubnav ? 1 : 0);
-        if (path.startsWith("demo/")) await page.getByRole("heading", {name: "Order grid", level: 2}).waitFor();
+        if (path.startsWith("demo/")) {
+          await page.getByRole("heading", {name: "Order grid", level: 2}).waitFor();
+          demoBounds.push(await page.locator(".demo-panel").evaluate(panel => {
+            const bounds = panel.getBoundingClientRect();
+            const grid = panel.querySelector(".grid-host").getBoundingClientRect();
+            return {height: Math.round(bounds.height), gridTop: Math.round(grid.top - bounds.top)};
+          }));
+        }
         assert.equal(await page.locator(".hero").count(), path === "" ? 1 : 0);
         assert.equal(await page.locator(".showcase").count(), path === "" ? 1 : 0);
         assert.equal(await page.locator(".home-preview").count(), path === "tour/" ? 1 : 0);
       }
+      for (const bounds of demoBounds) assert.deepEqual(bounds, demoBounds[0]);
     }
 
     await profile(page, base, "demo/", "basic", false);
