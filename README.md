@@ -4,7 +4,7 @@
 
 HGridX is a framework-agnostic TypeScript data grid for JSON rows already in browser memory. The grid uses div elements and applies sorting and filtering to the data in memory. Your app handles fetching and saving data.
 
-[![HGridX demo with cell selection, summary totals, fixed columns, CSV export, and filtering](docs/images/hgridx-demo.png)](https://hgridx.github.io/hgridx/)
+[![HGridX demo: scrolling 100,000 rows and selecting cells to see count, SUM, and AVG](docs/images/hgridx-demo.gif)](https://hgridx.github.io/hgridx/)
 
 `HGridX` (grid) · `HGridXStore` (data) · `HGridXWidget` family (grid with toolbar and summary)
 
@@ -29,6 +29,8 @@ npm install @hgridx/core
 ```
 
 ## Quick start
+
+**Try on StackBlitz** · [JavaScript](https://stackblitz.com/fork/github/hgridx/hgridx/tree/main/examples/javascript) · [TypeScript](https://stackblitz.com/fork/github/hgridx/hgridx/tree/main/examples/vanilla) · [React](https://stackblitz.com/fork/github/hgridx/hgridx/tree/main/examples/react) · [Vue](https://stackblitz.com/fork/github/hgridx/hgridx/tree/main/examples/vue)
 
 Create a container with a height and load your module through a bundler.
 

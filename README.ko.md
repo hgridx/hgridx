@@ -4,7 +4,7 @@
 
 HGridX는 브라우저 메모리의 JSON 배열을 div 기반 그리드로 표시하고 조작하는 TypeScript 라이브러리입니다. 정렬과 필터는 메모리의 데이터에 적용하며 서버 조회와 저장은 앱에서 처리합니다.
 
-[![HGridX 데모 — 셀 선택, 합계 집계, 열 고정, CSV 내보내기와 필터](docs/images/hgridx-demo.png)](https://hgridx.github.io/hgridx/)
+[![HGridX demo: scrolling 100,000 rows and selecting cells to see count, SUM, and AVG](docs/images/hgridx-demo.gif)](https://hgridx.github.io/hgridx/)
 
 `HGridX`(그리드) · `HGridXStore`(데이터) · `HGridXWidget` 계열(그리드 + 도구 모음·집계)
 
@@ -29,6 +29,8 @@ npm install @hgridx/core
 ```
 
 ## 시작하기
+
+**StackBlitz에서 실행하기** · [JavaScript](https://stackblitz.com/fork/github/hgridx/hgridx/tree/main/examples/javascript) · [TypeScript](https://stackblitz.com/fork/github/hgridx/hgridx/tree/main/examples/vanilla) · [React](https://stackblitz.com/fork/github/hgridx/hgridx/tree/main/examples/react) · [Vue](https://stackblitz.com/fork/github/hgridx/hgridx/tree/main/examples/vue)
 
 높이가 지정된 그리드 컨테이너를 만들고 번들러를 통해 모듈을 불러옵니다.
 
